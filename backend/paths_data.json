@@ -1,0 +1,1126 @@
+[
+  {
+    "id": "path-1",
+    "title": "Full-Stack Web Development Masterclass",
+    "category": "Web Development",
+    "description": "Master modern full-stack web development from frontend UI to backend APIs and databases.",
+    "skills": ["JavaScript", "React", "Node.js", "Express", "MongoDB", "REST APIs", "HTML", "CSS"],
+    "totalHours": 120,
+    "courses": [
+      {
+        "id": "c1",
+        "title": "Advanced HTML & CSS Foundations",
+        "description": "Deep dive into semantic HTML5, CSS Grid, Flexbox, and modern responsive design.",
+        "skills": ["HTML", "CSS", "Responsive Design"],
+        "hours": 15,
+        "prerequisites": []
+      },
+      {
+        "id": "c2",
+        "title": "Modern JavaScript ES6+",
+        "description": "Master closures, async/await, promises, ES6 modules, and DOM manipulation.",
+        "skills": ["JavaScript", "ES6"],
+        "hours": 20,
+        "prerequisites": ["c1"]
+      },
+      {
+        "id": "c3",
+        "title": "React.js Ecosystem & Hooks",
+        "description": "Build high-performance UIs with React functional components, custom hooks, and state management.",
+        "skills": ["React", "JavaScript"],
+        "hours": 30,
+        "prerequisites": ["c2"]
+      },
+      {
+        "id": "c4",
+        "title": "Node.js & Express RESTful APIs",
+        "description": "Build scalable backend services, middleware, error handling, and authentication.",
+        "skills": ["Node.js", "Express", "REST APIs"],
+        "hours": 25,
+        "prerequisites": ["c2"]
+      },
+      {
+        "id": "c5",
+        "title": "MongoDB & Mongoose Database Design",
+        "description": "NoSQL database modeling, aggregation pipelines, and ODM integration.",
+        "skills": ["MongoDB", "Node.js"],
+        "hours": 15,
+        "prerequisites": ["c4"]
+      },
+      {
+        "id": "c6",
+        "title": "Capstone Full-Stack Capstone Project",
+        "description": "Deploy a production-grade full-stack application connecting React, Express, and MongoDB.",
+        "skills": ["React", "Node.js", "Express", "MongoDB"],
+        "hours": 15,
+        "prerequisites": ["c3", "c5"]
+      }
+    ],
+    "quizzes": {
+      "c1": [
+        { "question": "What does semantic HTML improve?", "options": ["Search engine optimization & accessibility", "Page download speed", "Database security", "CSS compilation"], "correct": 0 },
+        { "question": "Which CSS property creates a two-dimensional grid layout?", "options": ["display: flex", "display: grid", "display: block", "display: inline"], "correct": 1 },
+        { "question": "What is the correct way to make an image responsive in CSS?", "options": ["width: 100%; height: auto;", "size: responsive;", "scale: 1;", "resize: true;"], "correct": 0 }
+      ],
+      "c2": [
+        { "question": "What keyword is used to declare a constant variable in ES6?", "options": ["var", "let", "const", "static"], "correct": 2 },
+        { "question": "What does async/await syntax simplify working with?", "options": ["DOM events", "Promises", "CSS animations", "JSON parsing"], "correct": 1 },
+        { "question": "Which method adds an element to the end of an array?", "options": ["shift()", "unshift()", "push()", "pop()"], "correct": 2 }
+      ],
+      "c3": [
+        { "question": "What hook is used to manage side effects in React?", "options": ["useState", "useEffect", "useContext", "useReducer"], "correct": 1 },
+        { "question": "What is the purpose of keys in React lists?", "options": ["To encrypt data", "To uniquely identify elements for efficient re-rendering", "To style components", "To sort arrays automatically"], "correct": 1 },
+        { "question": "How do you pass data from parent to child in React?", "options": ["State", "Redux", "Props", "Refs"], "correct": 2 }
+      ],
+      "c4": [
+        { "question": "What is Express.js?", "options": ["A database", "A minimal web framework for Node.js", "A frontend UI library", "A CSS preprocessor"], "correct": 1 },
+        { "question": "What is middleware in Express?", "options": ["Functions that execute during the lifecycle of an HTTP request", "Database drivers", "HTML templates", "Browser plugins"], "correct": 0 },
+        { "question": "How do you send a JSON response in Express?", "options": ["res.sendHtml()", "res.json()", "res.renderJson()", "res.sendData()"], "correct": 1 }
+      ],
+      "c5": [
+        { "question": "What type of database is MongoDB?", "options": ["Relational SQL", "NoSQL Document-oriented", "Graph database", "Key-value cache"], "correct": 1 },
+        { "question": "What ODM library is commonly used with MongoDB in Node.js?", "options": ["Sequelize", "Mongoose", "Prisma", "Knex"], "correct": 1 },
+        { "question": "What is an aggregation pipeline used for?", "options": ["Encrypting passwords", "Processing data records and returning computed results", "Routing URLs", "Styling documents"], "correct": 1 }
+      ],
+      "c6": [
+        { "question": "What is CORS in web applications?", "options": ["Cross-Origin Resource Sharing security mechanism", "Client Online Rendering Service", "Cascading Object Styling", "Code Optimization Routine"], "correct": 0 },
+        { "question": "Where should sensitive environment variables like DB passwords be stored?", "options": ["In client-side JavaScript", "In public git repository", "In .env file on the server", "In HTML meta tags"], "correct": 2 },
+        { "question": "What is token-based authentication commonly implemented with?", "options": ["JWT (JSON Web Tokens)", "Cookies only", "Basic Auth", "FTP tokens"], "correct": 0 }
+      ]
+    }
+  },
+  {
+    "id": "path-2",
+    "title": "Artificial Intelligence & Machine Learning Engineering",
+    "category": "Artificial Intelligence",
+    "description": "Dive deep into Python, machine learning algorithms, deep learning neural networks, and LLMs.",
+    "skills": ["Python", "Machine Learning", "Deep Learning", "Pandas", "Scikit-Learn", "PyTorch", "NLP"],
+    "totalHours": 140,
+    "courses": [
+      {
+        "id": "ai1",
+        "title": "Python for Data Science & Analysis",
+        "description": "Master Python fundamentals, NumPy arrays, and Pandas dataframes.",
+        "skills": ["Python", "Pandas"],
+        "hours": 20,
+        "prerequisites": []
+      },
+      {
+        "id": "ai2",
+        "title": "Supervised & Unsupervised Machine Learning",
+        "description": "Regression, classification, decision trees, and clustering using Scikit-Learn.",
+        "skills": ["Machine Learning", "Scikit-Learn"],
+        "hours": 35,
+        "prerequisites": ["ai1"]
+      },
+      {
+        "id": "ai3",
+        "title": "Deep Learning & Neural Networks",
+        "description": "Build feedforward and convolutional neural networks with PyTorch.",
+        "skills": ["Deep Learning", "PyTorch"],
+        "hours": 40,
+        "prerequisites": ["ai2"]
+      },
+      {
+        "id": "ai4",
+        "title": "Natural Language Processing & LLMs",
+        "description": "Text tokenization, transformer architectures, embeddings, and fine-tuning LLMs.",
+        "skills": ["NLP", "Python", "PyTorch"],
+        "hours": 45,
+        "prerequisites": ["ai3"]
+      }
+    ],
+    "quizzes": {
+      "ai1": [
+        { "question": "What library is fundamental for dataframe manipulation in Python?", "options": ["Pandas", "Math", "Requests", "Flask"], "correct": 0 },
+        { "question": "How do you create a 1D NumPy array?", "options": ["np.array([1, 2, 3])", "array.create(1,2,3)", "np.list(1,2,3)", "numpy.matrix()"], "correct": 0 },
+        { "question": "What is the extension of Python script files?", "options": [".pt", ".py", ".js", ".dat"], "correct": 1 }
+      ],
+      "ai2": [
+        { "question": "Which of these is a supervised learning algorithm?", "options": ["K-Means Clustering", "Linear Regression", "Principal Component Analysis", "DBSCAN"], "correct": 1 },
+        { "question": "What metric evaluates classification accuracy?", "options": ["Mean Squared Error", "F1-Score", "R-squared", "Cosine Distance"], "correct": 1 },
+        { "question": "What is overfitting?", "options": ["Model performs well on training data but poorly on test data", "Model is too simple", "Dataset is too large", "Learning rate is zero"], "correct": 0 }
+      ],
+      "ai3": [
+        { "question": "What is backpropagation?", "options": ["Forward pass prediction", "Algorithm for calculating gradient of loss function with respect to weights", "Data preprocessing step", "Database indexing"], "correct": 1 },
+        { "question": "What framework is developed by Meta (Facebook) for deep learning?", "options": ["TensorFlow", "PyTorch", "Caffe", "Scikit-Learn"], "correct": 1 },
+        { "question": "What does CNN stand for?", "options": ["Convolutional Neural Network", "Central Neural Node", "Computed Numerical Net", "Compiled Networked Neuron"], "correct": 0 }
+      ],
+      "ai4": [
+        { "question": "What is tokenization in NLP?", "options": ["Encrypting text data", "Splitting text into words or subwords (tokens)", "Translating languages", "Vectorizing pixels"], "correct": 1 },
+        { "question": "What architecture revolutionized modern NLP in 2017?", "options": ["Recurrent Neural Network", "Transformer", "Hidden Markov Model", "Perceptron"], "correct": 1 },
+        { "question": "What are word embeddings?", "options": ["Dense vector representations of words capturing semantic meaning", "Hardcoded dictionary lookups", "HTML tags", "Image filters"], "correct": 0 }
+      ]
+    }
+  },
+  {
+    "id": "path-3",
+    "title": "Cloud Computing & DevOps Engineering",
+    "category": "Cloud & DevOps",
+    "description": "Master AWS cloud infrastructure, Docker containerization, Kubernetes orchestration, and CI/CD pipelines.",
+    "skills": ["AWS", "Docker", "Kubernetes", "CI/CD", "Linux", "Terraform", "DevOps"],
+    "totalHours": 130,
+    "courses": [
+      {
+        "id": "d1",
+        "title": "Linux Administration & Bash Scripting",
+        "description": "Master file permissions, process management, shell scripting, and server administration.",
+        "skills": ["Linux", "Bash"],
+        "hours": 20,
+        "prerequisites": []
+      },
+      {
+        "id": "d2",
+        "title": "Docker & Containerization",
+        "description": "Build, ship, and run distributed applications with Docker images and Docker Compose.",
+        "skills": ["Docker", "Linux"],
+        "hours": 25,
+        "prerequisites": ["d1"]
+      },
+      {
+        "id": "d3",
+        "title": "AWS Cloud Architect Associate",
+        "description": "Design secure, resilient, and scalable cloud architectures on Amazon Web Services (EC2, S3, IAM, VPC).",
+        "skills": ["AWS", "Cloud Computing"],
+        "hours": 35,
+        "prerequisites": ["d1"]
+      },
+      {
+        "id": "d4",
+        "title": "Kubernetes Cluster Management",
+        "description": "Deploy, scale, and manage containerized applications using Kubernetes pods, services, and deployments.",
+        "skills": ["Kubernetes", "Docker"],
+        "hours": 30,
+        "prerequisites": ["d2"]
+      },
+      {
+        "id": "d5",
+        "title": "CI/CD Pipelines & Infrastructure as Code",
+        "description": "Automate build and deployment workflows using GitHub Actions and Terraform.",
+        "skills": ["CI/CD", "Terraform", "DevOps"],
+        "hours": 20,
+        "prerequisites": ["d3", "d4"]
+      }
+    ],
+    "quizzes": {
+      "d1": [
+        { "question": "What command lists files including hidden ones in Linux?", "options": ["ls -la", "dir", "list -all", "showall"], "correct": 0 },
+        { "question": "Which command changes file permissions in Linux?", "options": ["chown", "chmod", "chgrp", "passwd"], "correct": 1 },
+        { "question": "What is the root user ID in Linux?", "options": ["1000", "0", "1", "500"], "correct": 1 }
+      ],
+      "d2": [
+        { "question": "What file defines multi-container Docker applications?", "options": ["Dockerfile", "docker-compose.yml", "container.json", "k8s.yaml"], "correct": 1 },
+        { "question": "What command builds a Docker image from a Dockerfile?", "options": ["docker build", "docker run", "docker start", "docker make"], "correct": 0 },
+        { "question": "What is the lightweight standalone executable package in Docker called?", "options": ["Virtual Machine", "Container", "Kernel", "Pod"], "correct": 1 }
+      ],
+      "d3": [
+        { "question": "What AWS service provides secure object storage?", "options": ["Amazon EC2", "Amazon S3", "Amazon EBS", "Amazon RDS"], "correct": 1 },
+        { "question": "What does IAM stand for in AWS?", "options": ["Identity and Access Management", "Instance Access Module", "Internal Automation Mechanism", "Internet Application Mode"], "correct": 0 },
+        { "question": "Which AWS service is a managed relational database?", "options": ["DynamoDB", "S3", "RDS", "Lambda"], "correct": 2 }
+      ],
+      "d4": [
+        { "question": "What is the smallest deployable computing unit in Kubernetes?", "options": ["Container", "Pod", "Cluster", "Node"], "correct": 1 },
+        { "question": "What tool is used to interact with a Kubernetes cluster via CLI?", "options": ["kubectl", "docker", "aws-cli", "k-admin"], "correct": 0 },
+        { "question": "What Kubernetes object ensures a specified number of pod replicas are running?", "options": ["Deployment / ReplicaSet", "Service", "Ingress", "Volume"], "correct": 0 }
+      ],
+      "d5": [
+        { "question": "What is Infrastructure as Code (IaC)?", "options": ["Writing hardware manuals", "Managing and provisioning computing infrastructure through machine-readable definition files", "Manual server rack installation", "Writing software documentation"], "correct": 1 },
+        { "question": "What tool is created by HashiCorp for provisioning infrastructure?", "options": ["Terraform", "Ansible", "Jenkins", "Puppet"], "correct": 0 },
+        { "question": "What does CI/CD stand for?", "options": ["Continuous Integration / Continuous Delivery", "Cloud Integration / Cloud Deployment", "Code Inspection / Code Debugging", "Container Initialization / Container Delivery"], "correct": 0 }
+      ]
+    }
+  },
+  {
+    "id": "path-4",
+    "title": "Cybersecurity & Ethical Hacking",
+    "category": "Cybersecurity",
+    "description": "Learn network security, penetration testing, cryptography, web vulnerability assessment, and incident response.",
+    "skills": ["Cybersecurity", "Networking", "Penetration Testing", "Cryptography", "Linux", "Security"],
+    "totalHours": 110,
+    "courses": [
+      {
+        "id": "cs1",
+        "title": "Networking & TCP/IP Protocols",
+        "description": "Understand OSI model, IP addressing, TCP handshakes, DNS, and packet analysis with Wireshark.",
+        "skills": ["Networking", "Linux"],
+        "hours": 20,
+        "prerequisites": []
+      },
+      {
+        "id": "cs2",
+        "title": "Cryptography & PKI Fundamentals",
+        "description": "Symmetric/asymmetric encryption, hashing algorithms, digital signatures, and SSL/TLS certificates.",
+        "skills": ["Cryptography", "Security"],
+        "hours": 20,
+        "prerequisites": ["cs1"]
+      },
+      {
+        "id": "cs3",
+        "title": "Web Application Vulnerabilities (OWASP Top 10)",
+        "description": "Identify and exploit SQL injection, XSS, CSRF, and broken authentication.",
+        "skills": ["Cybersecurity", "Web Security"],
+        "hours": 35,
+        "prerequisites": ["cs1"]
+      },
+      {
+        "id": "cs4",
+        "title": "Penetration Testing & Ethical Hacking",
+        "description": "Reconnaissance, Nmap scanning, Metasploit exploitation, and privilege escalation.",
+        "skills": ["Penetration Testing", "Linux", "Security"],
+        "hours": 35,
+        "prerequisites": ["cs2", "cs3"]
+      }
+    ],
+    "quizzes": {
+      "cs1": [
+        { "question": "How many layers are in the OSI networking model?", "options": ["4", "5", "7", "9"], "correct": 2 },
+        { "question": "What protocol secures web traffic over port 443?", "options": ["HTTP", "FTP", "HTTPS / SSL/TLS", "SSH"], "correct": 2 },
+        { "question": "What tool captures and inspects network packets?", "options": ["Wireshark", "Nmap", "Metasploit", "Burp Suite"], "correct": 0 }
+      ],
+      "cs2": [
+        { "question": "Which of the following is a symmetric encryption algorithm?", "options": ["RSA", "AES", "Diffie-Hellman", "ECDSA"], "correct": 1 },
+        { "question": "What is a cryptographic hash function property?", "options": ["Easily reversible", "Produces fixed-size output and is collision resistant", "Encrypts files with a password", "Requires public key"], "correct": 1 },
+        { "question": "What does PKI stand for?", "options": ["Public Key Infrastructure", "Private Kernel Integration", "Password Key Identification", "Protected Key Interconnect"], "correct": 0 }
+      ],
+      "cs3": [
+        { "question": "What does OWASP stand for?", "options": ["Open Worldwide Application Security Project", "Online Web Attack Security Protocol", "Organization for Web Application Software Protection", "Operational Web Authentication Security Procedure"], "correct": 0 },
+        { "question": "What vulnerability allows attackers to execute malicious SQL statements?", "options": ["XSS", "SQL Injection", "CSRF", "Buffer Overflow"], "correct": 1 },
+        { "question": "What does XSS stand for?", "options": ["XML System Security", "Cross-Site Scripting", "Cross-Server Sync", "Extended Style Sheet"], "correct": 1 }
+      ],
+      "cs4": [
+        { "question": "What is the first phase of ethical hacking / penetration testing?", "options": ["Exploitation", "Reconnaissance / Information Gathering", "Reporting", "Privilege Escalation"], "correct": 1 },
+        { "question": "What tool is the industry standard for port scanning and network discovery?", "options": ["Nmap", "John the Ripper", "Hydra", "Aircrack-ng"], "correct": 0 },
+        { "question": "What is privilege escalation?", "options": ["Upgrading software license", "Gaining higher-level permissions (e.g. root/admin) from a lower-level account", "Resetting user password", "Creating new user account"], "correct": 1 }
+      ]
+    }
+  },
+  {
+    "id": "path-5",
+    "title": "Data Engineering & Big Data Architecture",
+    "category": "Data Engineering",
+    "description": "Build robust data pipelines, ETL workflows, data warehousing, Apache Spark, and Kafka streaming.",
+    "skills": ["Python", "SQL", "Apache Spark", "Kafka", "Data Warehousing", "ETL", "Airflow"],
+    "totalHours": 125,
+    "courses": [
+      {
+        "id": "de1",
+        "title": "Advanced SQL & Relational Databases",
+        "description": "Complex joins, window functions, CTEs, query optimization in PostgreSQL and Snowflake.",
+        "skills": ["SQL", "Data Warehousing"],
+        "hours": 20,
+        "prerequisites": []
+      },
+      {
+        "id": "de2",
+        "title": "ETL Pipelines with Apache Airflow",
+        "description": "Orchestrate complex data workflows, DAGs, operators, and task dependencies.",
+        "skills": ["Python", "ETL", "Airflow"],
+        "hours": 25,
+        "prerequisites": ["de1"]
+      },
+      {
+        "id": "de3",
+        "title": "Big Data Processing with Apache Spark",
+        "description": "Distributed data processing using PySpark, RDDs, DataFrames, and cluster tuning.",
+        "skills": ["Python", "Apache Spark", "Big Data"],
+        "hours": 40,
+        "prerequisites": ["de1"]
+      },
+      {
+        "id": "de4",
+        "title": "Real-time Streaming with Apache Kafka",
+        "description": "Event-driven architecture, publishers, subscribers, topics, and Kafka streaming consumers.",
+        "skills": ["Kafka", "Streaming"],
+        "hours": 40,
+        "prerequisites": ["de2", "de3"]
+      }
+    ],
+    "quizzes": {
+      "de1": [
+        { "question": "What SQL clause is used to filter aggregated results?", "options": ["WHERE", "HAVING", "FILTER", "GROUP BY"], "correct": 1 },
+        { "question": "What is a window function used for?", "options": ["Opening popup windows", "Performing calculations across a set of table rows related to the current row", "Filtering null values", "Creating indexes"], "correct": 1 },
+        { "question": "What does CTE stand for in SQL?", "options": ["Common Table Expression", "Complex Table Engine", "Cached Transaction Element", "Column Type Enumeration"], "correct": 0 }
+      ],
+      "de2": [
+        { "question": "What is Apache Airflow primarily used for?", "options": ["Relational database storage", "Workflow orchestration and pipeline scheduling", "Web frontend rendering", "Container networking"], "correct": 1 },
+        { "question": "What does DAG stand for in Airflow?", "options": ["Directed Acyclic Graph", "Distributed Automated Group", "Data Access Gateway", "Dynamic Allocation Grid"], "correct": 0 },
+        { "question": "How are tasks defined in Airflow?", "options": ["Python operators and tasks inside a DAG", "JSON configuration files", "SQL triggers", "Bash cron jobs"], "correct": 0 }
+      ],
+      "de3": [
+        { "question": "What is the core abstraction in Apache Spark?", "options": ["RDD (Resilient Distributed Dataset)", "SQL Table", "Kafka Topic", "Docker Container"], "correct": 0 },
+        { "question": "What language is PySpark the API for?", "options": ["Python", "Java", "C++", "Ruby"], "correct": 0 },
+        { "question": "Are Spark transformations lazy or eager?", "options": ["Lazy", "Eager", "Synchronous", "Blocked"], "correct": 0 }
+      ],
+      "de4": [
+        { "question": "What is Apache Kafka?", "options": ["A document database", "A distributed event streaming platform", "A frontend framework", "An operating system"], "correct": 1 },
+        { "question": "What are messages categorized into in Kafka?", "options": ["Topics", "Buckets", "Tables", "Queues"], "correct": 0 },
+        { "question": "Who writes data to Kafka topics?", "options": ["Producers", "Consumers", "Brokers", "Zookeepers"], "correct": 0 }
+      ]
+    }
+  },
+  {
+    "id": "path-6",
+    "title": "Mobile App Development (React Native & Flutter)",
+    "category": "Mobile Development",
+    "description": "Build cross-platform iOS and Android applications using React Native, Expo, and Flutter.",
+    "skills": ["JavaScript", "React Native", "Flutter", "Dart", "Mobile", "UI/UX"],
+    "totalHours": 115,
+    "courses": [
+      {
+        "id": "m1",
+        "title": "React Native & Expo Fundamentals",
+        "description": "Build native mobile apps with React components, navigation, and device APIs.",
+        "skills": ["JavaScript", "React Native", "Mobile"],
+        "hours": 35,
+        "prerequisites": []
+      },
+      {
+        "id": "m2",
+        "title": "Flutter & Dart Development",
+        "description": "Master Google's Flutter framework, widgets, state management, and Dart programming.",
+        "skills": ["Flutter", "Dart", "Mobile"],
+        "hours": 40,
+        "prerequisites": []
+      },
+      {
+        "id": "m3",
+        "title": "Advanced Mobile State Management & Push Notifications",
+        "description": "Redux Toolkit, Provider, Firebase Cloud Messaging, and app store deployment.",
+        "skills": ["React Native", "Flutter", "Mobile"],
+        "hours": 40,
+        "prerequisites": ["m1", "m2"]
+      }
+    ],
+    "quizzes": {
+      "m1": [
+        { "question": "What component replaces <div> in React Native?", "options": ["<View>", "<Box>", "<Container>", "<Div>"], "correct": 0 },
+        { "question": "What library is standard for navigation in React Native?", "options": ["React Navigation", "React Router", "Browser Router", "Expo Router / Nav"], "correct": 0 },
+        { "question": "How do you style components in React Native?", "options": ["External CSS stylesheets", "StyleSheet.create() object", "Inline style strings", "Tailwind classes directly"], "correct": 1 }
+      ],
+      "m2": [
+        { "question": "What programming language does Flutter use?", "options": ["Kotlin", "Swift", "Dart", "JavaScript"], "correct": 2 },
+        { "question": "In Flutter, what are all UI elements considered?", "options": ["Components", "Widgets", "Elements", "Nodes"], "correct": 1 },
+        { "question": "What is the difference between StatelessWidget and StatefulWidget?", "options": ["StatefulWidget can maintain mutable state", "StatelessWidget is faster", "There is no difference", "StatefulWidget only works on iOS"], "correct": 0 }
+      ],
+      "m3": [
+        { "question": "What service is commonly used for mobile push notifications?", "options": ["Firebase Cloud Messaging (FCM)", "AWS S3", "MongoDB Atlas", "Docker Hub"], "correct": 0 },
+        { "question": "What is Provider in Flutter used for?", "options": ["State management", "HTTP requests", "Database indexing", "CSS styling"], "correct": 0 },
+        { "question": "What is required to publish an iOS app to the App Store?", "options": ["Apple Developer Account", "Android Studio", "Google Play Console", "Windows PC"], "correct": 0 }
+      ]
+    }
+  },
+  {
+    "id": "path-7",
+    "title": "UI/UX Product Design & Frontend Architecture",
+    "category": "Design & Frontend",
+    "description": "Master design thinking, Figma wireframing, design systems, accessibility, and modern CSS architecture.",
+    "skills": ["UI/UX", "Figma", "Design Systems", "HTML", "CSS", "Accessibility"],
+    "totalHours": 100,
+    "courses": [
+      {
+        "id": "u1",
+        "title": "UI/UX Design Principles & Figma",
+        "description": "User research, wireframing, prototyping, auto-layout, and design systems in Figma.",
+        "skills": ["UI/UX", "Figma"],
+        "hours": 30,
+        "prerequisites": []
+      },
+      {
+        "id": "u2",
+        "title": "Design Systems & Component Libraries",
+        "description": "Creating scalable design tokens, accessible components, and Storybook documentation.",
+        "skills": ["Design Systems", "Accessibility"],
+        "hours": 35,
+        "prerequisites": ["u1"]
+      },
+      {
+        "id": "u3",
+        "title": "Advanced CSS & Animation Engineering",
+        "description": "CSS Grid, Tailwind CSS, Framer Motion, and high-performance web animations.",
+        "skills": ["CSS", "HTML"],
+        "hours": 35,
+        "prerequisites": ["u2"]
+      }
+    ],
+    "quizzes": {
+      "u1": [
+        { "question": "What is the primary purpose of wireframing?", "options": ["Finalizing color palettes", "Establishing layout, structure, and user flow without visual distractions", "Writing backend code", "Database indexing"], "correct": 1 },
+        { "question": "What Figma feature allows elements to automatically resize and space adaptively?", "options": ["Auto Layout", "Smart Animate", "Constraints", "Components"], "correct": 0 },
+        { "question": "What does UX stand for?", "options": ["User Experience", "User Extension", "Unified X-platform", "Utility Exchange"], "correct": 0 }
+      ],
+      "u2": [
+        { "question": "What are design tokens?", "options": ["Cryptocurrency rewards for designers", "Named design variables storing colors, spacing, and typography", "Figma plugins", "HTML meta tags"], "correct": 1 },
+        { "question": "What does WCAG stand for in web accessibility?", "options": ["Web Content Accessibility Guidelines", "World Consortium for Accessible Graphics", "Web Color and Graphic Standards", "W3C Accessibility Group"], "correct": 0 },
+        { "question": "What tool is commonly used to build and document isolated UI components?", "options": ["Storybook", "Docker", "Postman", "Jenkins"], "correct": 0 }
+      ],
+      "u3": [
+        { "question": "What CSS layout model is best for one-dimensional layouts (rows or columns)?", "options": ["Flexbox", "CSS Grid", "Float", "Table"], "correct": 0 },
+        { "question": "What library is popular for declarative animations in React?", "options": ["Framer Motion", "Lodash", "Moment.js", "Axios"], "correct": 0 },
+        { "question": "What is Tailwind CSS?", "options": ["A utility-first CSS framework", "A CSS preprocessor like SASS", "A JavaScript framework", "A UI component library"], "correct": 0 }
+      ]
+    }
+  },
+  {
+    "id": "path-8",
+    "title": "Blockchain & Web3 Smart Contract Engineering",
+    "category": "Blockchain",
+    "description": "Master Solidity, Ethereum smart contracts, Hardhat, Ethers.js, and decentralized application development.",
+    "skills": ["Blockchain", "Solidity", "Smart Contracts", "Web3", "Ethereum", "JavaScript"],
+    "totalHours": 105,
+    "courses": [
+      {
+        "id": "b1",
+        "title": "Blockchain Fundamentals & Cryptoeconomics",
+        "description": "Distributed ledgers, consensus mechanisms (PoW, PoS), cryptographic hashing, and gas mechanics.",
+        "skills": ["Blockchain", "Web3"],
+        "hours": 20,
+        "prerequisites": []
+      },
+      {
+        "id": "b2",
+        "title": "Solidity Programming & Smart Contracts",
+        "description": "Write secure smart contracts, mappings, structs, modifiers, ERC-20, and ERC-721 tokens.",
+        "skills": ["Solidity", "Smart Contracts", "Ethereum"],
+        "hours": 45,
+        "prerequisites": ["b1"]
+      },
+      {
+        "id": "b3",
+        "title": "Hardhat Testing & Web3 dApp Frontend",
+        "description": "Deploy contracts using Hardhat, test with Chai, and build React frontends with Ethers.js.",
+        "skills": ["Web3", "JavaScript", "Smart Contracts"],
+        "hours": 40,
+        "prerequisites": ["b2"]
+      }
+    ],
+    "quizzes": {
+      "b1": [
+        { "question": "What consensus mechanism does Ethereum currently use?", "options": ["Proof of Work", "Proof of Stake", "Proof of Authority", "Proof of History"], "correct": 1 },
+        { "question": "What is 'gas' on the Ethereum network?", "options": ["Fuel for developer cars", "Execution fee required to conduct transactions or execute contracts", "Storage compression unit", "Network bandwidth limit"], "correct": 1 },
+        { "question": "What is an immutable ledger?", "options": ["A database that can be edited by anyone", "A record of transactions that cannot be altered or deleted once written", "An encrypted email service", "A cryptocurrency wallet"], "correct": 1 }
+      ],
+      "b2": [
+        { "question": "What is Solidity?", "options": ["A relational database language", "An object-oriented programming language for writing smart contracts on Ethereum", "A styling framework", "A Python library"], "correct": 1 },
+        { "question": "What standard defines fungible tokens on Ethereum?", "options": ["ERC-721", "ERC-20", "ERC-1155", "ERC-4337"], "correct": 1 },
+        { "question": "What is a modifier in Solidity used for?", "options": ["Changing contract bytecode", "Declarative conditional checks before function execution (e.g. onlyOwner)", "Encrypting state variables", "Calculating gas fees"], "correct": 1 }
+      ],
+      "b3": [
+        { "question": "What development environment and testing framework is popular for Solidity?", "options": ["Hardhat / Foundry", "Django", "Spring Boot", "Laravel"], "correct": 0 },
+        { "question": "What library allows JavaScript apps to interact with Ethereum?", "options": ["Ethers.js / Viem", "Axios", "Lodash", "jQuery"], "correct": 0 },
+        { "question": "What is a crypto wallet's private key used for?", "options": ["Public identification", "Signing transactions cryptographically", "Generating website passwords", "Recovering lost internet connection"], "correct": 1 }
+      ]
+    }
+  },
+  {
+    "id": "path-9",
+    "title": "Game Development (Unity, Unreal & C#)",
+    "category": "Game Development",
+    "description": "Build 2D and 3D games with Unity, C#, Unreal Engine, shaders, physics, and gameplay programming.",
+    "skills": ["Game Development", "Unity", "C#", "Unreal Engine", "C++", "3D Modeling"],
+    "totalHours": 130,
+    "courses": [
+      {
+        "id": "g1",
+        "title": "C# Programming & Unity 2D Fundamentals",
+        "description": "C# syntax, object-oriented programming, Unity physics, colliders, and 2D sprite animation.",
+        "skills": ["Game Development", "Unity", "C#"],
+        "hours": 35,
+        "prerequisites": []
+      },
+      {
+        "id": "g2",
+        "title": "Advanced Unity 3D & Gameplay Mechanics",
+        "description": "ScriptableObjects, character controllers, AI navigation meshes, UI systems, and particle effects.",
+        "skills": ["Unity", "C#", "Game Development"],
+        "hours": 45,
+        "prerequisites": ["g1"]
+      },
+      {
+        "id": "g3",
+        "title": "Unreal Engine & C++ Game Development",
+        "description": "Blueprint visual scripting, C++ integration, lighting, materials, and Unreal physics engine.",
+        "skills": ["Unreal Engine", "C++", "Game Development"],
+        "hours": 50,
+        "prerequisites": ["g1"]
+      }
+    ],
+    "quizzes": {
+      "g1": [
+        { "question": "What programming language is primarily used in Unity?", "options": ["C++", "C#", "Python", "Java"], "correct": 1 },
+        { "question": "What component handles collision physics in Unity 2D?", "options": ["BoxCollider2D", "Rigidbody3D", "MeshFilter", "Transform"], "correct": 0 },
+        { "question": "What is a prefab in Unity?", "options": ["A pre-rendered video", "A reusable asset template containing game objects and components", "A lighting preset", "An audio file format"], "correct": 1 }
+      ],
+      "g2": [
+        { "question": "What is a ScriptableObject in Unity used for?", "options": ["Storing mass data and configuration settings independent of scene instances", "Rendering shadows", "Networking multiplayer sync", "Audio mixing"], "correct": 0 },
+        { "question": "What system enables enemy pathfinding in Unity?", "options": ["NavMesh (Navigation Mesh)", "Raycast Grid", "Vector Map", "A* Router"], "correct": 0 },
+        { "question": "What method is called once per frame in Unity monobehaviours?", "options": ["Update()", "Start()", "Awake()", "Init()"], "correct": 0 }
+      ],
+      "g3": [
+        { "question": "What visual scripting system does Unreal Engine use?", "options": ["Blueprints", "Flowcharts", "NodesGraph", "ActionScript"], "correct": 0 },
+        { "question": "What native programming language is used in Unreal Engine for high-performance code?", "options": ["C++", "C#", "Rust", "Go"], "correct": 0 },
+        { "question": "What rendering technique does Unreal Engine 5 heavily utilize for real-time cinematic geometry?", "options": ["Nanite & Lumen", "Raymarching", "Voxelization", "Flat shading"], "correct": 0 }
+      ]
+    }
+  },
+  {
+    "id": "path-10",
+    "title": "Embedded Systems & IoT Engineering",
+    "category": "IoT & Embedded",
+    "description": "Master C/C++ embedded programming, Arduino, ESP32, FreeRTOS, MQTT protocols, and IoT cloud platforms.",
+    "skills": ["C/C++", "Embedded Systems", "IoT", "Arduino", "ESP32", "MQTT"],
+    "totalHours": 110,
+    "courses": [
+      {
+        "id": "e1",
+        "title": "C Programming & Microcontroller Basics",
+        "description": "Pointers, memory management, GPIO pins, ADC, PWM, and interrupts on ARM microcontrollers.",
+        "skills": ["C/C++", "Embedded Systems"],
+        "hours": 30,
+        "prerequisites": []
+      },
+      {
+        "id": "e2",
+        "title": "ESP32 & Wi-Fi/Bluetooth IoT Devices",
+        "description": "Connecting sensors, actuators, Wi-Fi web servers, and Bluetooth BLE communication.",
+        "skills": ["IoT", "Arduino", "ESP32"],
+        "hours": 35,
+        "prerequisites": ["e1"]
+      },
+      {
+        "id": "e3",
+        "title": "RTOS & MQTT Cloud Dashboard Integration",
+        "description": "Real-time operating systems (FreeRTOS), task scheduling, MQTT protocol, and AWS IoT dashboards.",
+        "skills": ["Embedded Systems", "MQTT", "IoT"],
+        "hours": 45,
+        "prerequisites": ["e2"]
+      }
+    ],
+    "quizzes": {
+      "e1": [
+        { "question": "What symbol is used to get the memory address of a variable in C?", "options": ["*", "&", "#", "@"], "correct": 1 },
+        { "question": "What does GPIO stand for?", "options": ["General Purpose Input/Output", "Global Peripheral Interrupt Operation", "Graphical Program Input Output", "General Protocol Internal Operating"], "correct": 0 },
+        { "question": "What microcontroller architecture is ubiquitous in modern low-power embedded devices?", "options": ["ARM Cortex", "x86_64", "PowerPC", "MIPS"], "correct": 0 }
+      ],
+      "e2": [
+        { "question": "What microcontroller is known for built-in Wi-Fi and Bluetooth capabilities at low cost?", "options": ["ESP32 / ESP8266", "Arduino Uno", "Raspberry Pi Pico (RP2040)", "STM32F1"], "correct": 0 },
+        { "question": "What protocol is BLE?", "options": ["Bluetooth Low Energy", "Broadband Local Exchange", "Binary Link Encryption", "Basic LAN Ethernet"], "correct": 0 },
+        { "question": "What sensor measures temperature and humidity digitally?", "options": ["DHT11 / DHT22", "Photocell", "Accelerometer", "Piezo buzzer"], "correct": 0 }
+      ],
+      "e3": [
+        { "question": "What is FreeRTOS?", "options": ["A lightweight Real-Time Operating System kernel for embedded devices", "A Linux desktop distribution", "An open-source compiler", "A cloud database"], "correct": 0 },
+        { "question": "What lightweight messaging protocol is designed for IoT machine-to-machine communication?", "options": ["MQTT", "HTTP", "SMTP", "FTP"], "correct": 0 },
+        { "question": "In MQTT, what are devices called that publish or subscribe to messages?", "options": ["Clients and Brokers", "Servers and Hosts", "Masters and Slaves", "Senders and Receivers"], "correct": 0 }
+      ]
+    }
+  },
+  {
+    "id": "path-11",
+    "title": "Software Architecture & System Design",
+    "category": "Architecture",
+    "description": "Design highly scalable distributed systems, microservices, load balancing, caching, and database sharding.",
+    "skills": ["System Design", "Microservices", "Scalability", "Architecture", "Distributed Systems"],
+    "totalHours": 100,
+    "courses": [
+      {
+        "id": "sa1",
+        "title": "Scalability & Distributed System Fundamentals",
+        "description": "CAP theorem, vertical vs horizontal scaling, load balancing algorithms, and DNS routing.",
+        "skills": ["System Design", "Scalability"],
+        "hours": 25,
+        "prerequisites": []
+      },
+      {
+        "id": "sa2",
+        "title": "Caching, Messaging & Database Sharding",
+        "description": "Redis/Memcached caching strategies, message queues (RabbitMQ), sharding, and consistent hashing.",
+        "skills": ["Distributed Systems", "Architecture"],
+        "hours": 35,
+        "prerequisites": ["sa1"]
+      },
+      {
+        "id": "sa3",
+        "title": "Microservices Architecture & API Gateways",
+        "description": "Service discovery, gRPC, circuit breakers, event sourcing, and CQRS patterns.",
+        "skills": ["Microservices", "System Design"],
+        "hours": 40,
+        "prerequisites": ["sa2"]
+      }
+    ],
+    "quizzes": {
+      "sa1": [
+        { "question": "What does the CAP theorem state about distributed systems?", "options": ["Can only provide two of Consistency, Availability, and Partition Tolerance simultaneously", "Computers always process faster with more RAM", "Cost, Accuracy, Performance trade-off", "Client, API, Persistence rules"], "correct": 0 },
+        { "question": "What algorithm distributes incoming network traffic across multiple servers?", "options": ["Load Balancing (Round Robin, Least Connections)", "DNS Lookup", "Sharding", "Hashing"], "correct": 0 },
+        { "question": "What is horizontal scaling?", "options": ["Adding more machines to your pool of resources", "Upgrading RAM on existing server", "Optimizing SQL queries", "Using SSDs instead of HDDs"], "correct": 0 }
+      ],
+      "sa2": [
+        { "question": "What is Redis primarily used for?", "options": ["In-memory data store / caching / pub-sub", "Permanent cold file storage", "Relational SQL joins", "CSS minification"], "correct": 0 },
+        { "question": "What is database sharding?", "options": ["Deleting old records", "Horizontal partitioning of data across multiple database instances", "Backing up data to tape", "Encrypting tables"], "correct": 1 },
+        { "question": "What is consistent hashing used for?", "options": ["Distributed cache distribution and load balancing with minimal key migration", "Password hashing for authentication", "Generating random UUIDs", "File compression"], "correct": 0 }
+      ],
+      "sa3": [
+        { "question": "What is the role of an API Gateway in microservices?", "options": ["Single entry point for client requests handling routing, auth, and rate limiting", "Primary database cluster", "CSS styling server", "Network firewall switch"], "correct": 0 },
+        { "question": "What does CQRS stand for?", "options": ["Command Query Responsibility Segregation", "Client Query Request Service", "Cloud Queue Redundancy System", "Compiled Query Routing Standard"], "correct": 0 },
+        { "question": "What pattern prevents cascading failures when a downstream service fails?", "options": ["Circuit Breaker", "Load Shedding", "Database Sharding", "Round Robin"], "correct": 0 }
+      ]
+    }
+  },
+  {
+    "id": "path-12",
+    "title": "Quality Assurance & Automated Testing Engineering",
+    "category": "QA & Testing",
+    "description": "Master software testing methodologies, Selenium, Cypress, Playwright, Jest, and CI test automation.",
+    "skills": ["Testing", "Cypress", "Playwright", "Jest", "Automation", "QA"],
+    "totalHours": 90,
+    "courses": [
+      {
+        "id": "qa1",
+        "title": "Unit & Integration Testing with Jest",
+        "description": "Test-driven development (TDD), assertions, mocking, and code coverage in JavaScript.",
+        "skills": ["Testing", "Jest"],
+        "hours": 25,
+        "prerequisites": []
+      },
+      {
+        "id": "qa2",
+        "title": "End-to-End Testing with Cypress & Playwright",
+        "description": "Automate browser interactions, visual regression testing, and robust test selectors.",
+        "skills": ["Cypress", "Playwright", "Automation"],
+        "hours": 35,
+        "prerequisites": ["qa1"]
+      },
+      {
+        "id": "qa3",
+        "title": "API Testing & Test Automation Pipelines",
+        "description": "Postman API test automation, Newman, performance load testing with k6, and GitHub Actions CI.",
+        "skills": ["QA", "Testing", "Automation"],
+        "hours": 30,
+        "prerequisites": ["qa2"]
+      }
+    ],
+    "quizzes": {
+      "qa1": [
+        { "question": "What is Test-Driven Development (TDD)?", "options": ["Writing tests before writing the actual implementation code", "Testing software only after release", "Manual QA inspection", "Writing bug reports"], "correct": 0 },
+        { "question": "What testing framework is widely used in React for unit testing?", "options": ["Jest / Vitest", "Selenium", "Postman", "JMeter"], "correct": 0 },
+        { "question": "What is a mock in testing?", "options": ["A fake implementation of a module or function to isolate tests", "A failed test case", "A performance bottleneck", "A UI component"], "correct": 0 }
+      ],
+      "qa2": [
+        { "question": "What are Cypress and Playwright used for?", "options": ["End-to-end (E2E) browser test automation", "Database migration", "CSS preprocessing", "Server deployment"], "correct": 0 },
+        { "question": "What makes Playwright distinct?", "options": ["Multi-browser support (Chromium, WebKit, Firefox) with auto-waiting", "Only runs in Internet Explorer", "Requires physical mobile devices", "Written in COBOL"], "correct": 0 },
+        { "question": "What is visual regression testing?", "options": ["Comparing pixel screenshots of UI against baseline images to catch unintended visual changes", "Checking database schemas", "Measuring CPU load", "Testing audio latency"], "correct": 0 }
+      ],
+      "qa3": [
+        { "question": "What tool is popular for API testing and automation?", "options": ["Postman / Newman", "Photoshop", "Unity", "Xcode"], "correct": 0 },
+        { "question": "What is k6 used for?", "options": ["Load and performance testing", "UI component styling", "Database indexing", "Code linting"], "correct": 0 },
+        { "question": "Where should automated test suites run to ensure continuous quality?", "options": ["In CI/CD pipelines (e.g. GitHub Actions) on every pull request", "Only on the lead developer's laptop", "Printed on paper", "In production after customer reports bugs"], "correct": 0 }
+      ]
+    }
+  },
+  {
+    "id": "path-13",
+    "title": "Quantum Computing & Algorithms",
+    "category": "Quantum Computing",
+    "description": "Introduction to qubits, quantum gates, superposition, entanglement, and Qiskit programming.",
+    "skills": ["Quantum Computing", "Python", "Algorithms", "Physics", "Qiskit"],
+    "totalHours": 95,
+    "courses": [
+      {
+        "id": "qc1",
+        "title": "Quantum Mechanics Foundations for Computing",
+        "description": "Linear algebra, complex numbers, Dirac notation, qubits, and state vectors.",
+        "skills": ["Quantum Computing", "Physics"],
+        "hours": 30,
+        "prerequisites": []
+      },
+      {
+        "id": "qc2",
+        "title": "Quantum Gates & Circuits",
+        "description": "Pauli gates, Hadamard gate, CNOT, entanglement, and quantum circuit composition.",
+        "skills": ["Quantum Computing", "Algorithms"],
+        "hours": 35,
+        "prerequisites": ["qc1"]
+      },
+      {
+        "id": "qc3",
+        "title": "Quantum Programming with IBM Qiskit",
+        "description": "Write quantum algorithms (Deutsch-Jozsa, Grover's search, Shor's algorithm) using Python and Qiskit.",
+        "skills": ["Python", "Qiskit", "Quantum Computing"],
+        "hours": 30,
+        "prerequisites": ["qc2"]
+      }
+    ],
+    "quizzes": {
+      "qc1": [
+        { "question": "What is the fundamental unit of quantum information?", "options": ["Qubit", "Bit", "Byte", "Pixel"], "correct": 0 },
+        { "question": "What mathematical framework is essential for quantum computing?", "options": ["Linear Algebra & Complex Numbers", "Calculus of Variations", "Boolean Logic only", "Trigonometric identities"], "correct": 0 },
+        { "question": "What is quantum superposition?", "options": ["A qubit existing in a linear combination of states |0> and |1> simultaneously", "Two computers connected online", "High speed data transfer", "Database indexing"], "correct": 0 }
+      ],
+      "qc2": [
+        { "question": "What gate creates superposition by mapping basis states to equal superposition?", "options": ["Hadamard (H) gate", "NOT gate", "CNOT gate", "Identity gate"], "correct": 0 },
+        { "question": "What is quantum entanglement?", "options": ["A phenomenon where quantum particles become inextricably linked regardless of distance", "Physical wire connection", "Software deadlock", "Memory leak"], "correct": 0 },
+        { "question": "What does CNOT stand for?", "options": ["Controlled-NOT", "Computed Network", "Central Node Operation", "Crypto-Network Token"], "correct": 0 }
+      ],
+      "qc3": [
+        { "question": "What Python SDK is developed by IBM for quantum computing?", "options": ["Qiskit", "TensorFlow Quantum", "Cirq", "PennyLane"], "correct": 0 },
+        { "question": "Whose quantum algorithm is famous for database search with quadratic speedup?", "options": ["Grover's Algorithm", "Shor's Algorithm", "Turing's Algorithm", "Euclid's Algorithm"], "correct": 0 },
+        { "question": "What is quantum supremacy/advantage?", "options": ["A quantum computer performing a task intractable for classical supercomputers", "Having the fastest laptop", "Winning a coding competition", "Highest stock price"], "correct": 0 }
+      ]
+    }
+  },
+  {
+    "id": "path-14",
+    "title": "Bioinformatics & Computational Biology",
+    "category": "Bioinformatics",
+    "description": "Analyze DNA/RNA sequencing data, genomic pipelines, protein structure prediction, and Biopython.",
+    "skills": ["Bioinformatics", "Python", "Genomics", "Data Science", "Biopython"],
+    "totalHours": 105,
+    "courses": [
+      {
+        "id": "bi1",
+        "title": "Molecular Biology & Bioinformatics Foundations",
+        "description": "DNA, RNA, proteins, transcription, translation, FASTA/FASTQ formats, and NCBI databases.",
+        "skills": ["Bioinformatics", "Genomics"],
+        "hours": 30,
+        "prerequisites": []
+      },
+      {
+        "id": "bi2",
+        "title": "Sequence Alignment & Biopython",
+        "description": "Needleman-Wunsch algorithm, BLAST, sequence alignment, and Biopython scripting.",
+        "skills": ["Python", "Biopython", "Bioinformatics"],
+        "hours": 35,
+        "prerequisites": ["bi1"]
+      },
+      {
+        "id": "bi3",
+        "title": "Next-Generation Sequencing (NGS) & Variant Calling",
+        "description": "RNA-Seq analysis, ChIP-Seq, BWA alignment, and GATK variant calling pipelines.",
+        "skills": ["Genomics", "Data Science", "Bioinformatics"],
+        "hours": 40,
+        "prerequisites": ["bi2"]
+      }
+    ],
+    "quizzes": {
+      "bi1": [
+        { "question": "What file format is standard for storing nucleotide or peptide sequences?", "options": ["FASTA (.fasta/.fa)", "JSON", "CSV", "PNG"], "correct": 0 },
+        { "question": "What molecule carries genetic instructions for the development and functioning of living organisms?", "options": ["DNA", "ATP", "Glucose", "Hemoglobin"], "correct": 0 },
+        { "question": "What database is operated by the NIH for biological nucleotide sequences?", "options": ["GenBank / NCBI", "GitHub", "DockerHub", "PyPI"], "correct": 0 }
+      ],
+      "bi2": [
+        { "question": "What tool is widely used for searching biological sequence databases for similarities?", "options": ["BLAST (Basic Local Alignment Search Tool)", "Nmap", "Postman", "Webpack"], "correct": 0 },
+        { "question": "What is the Needleman-Wunsch algorithm used for?", "options": ["Global sequence alignment", "Image rendering", "Network routing", "Database sharding"], "correct": 0 },
+        { "question": "What Python library is specialized for biological computation?", "options": ["Biopython", "Pandas-Bio", "BioJS", "SciPy-Gen"], "correct": 0 }
+      ],
+      "bi3": [
+        { "question": "What does NGS stand for in genomics?", "options": ["Next-Generation Sequencing", "Network Grid System", "Node Global Service", "Numerical Genomic Script"], "correct": 0 },
+        { "question": "What is variant calling?", "options": ["Identifying differences (mutations/SNPs) between sequenced reads and a reference genome", "Calling technical support", "Variable naming in code", "Function overloading"], "correct": 0 },
+        { "question": "What tool kit is standard for genomic variant discovery developed at the Broad Institute?", "options": ["GATK (Genome Analysis Toolkit)", "TensorFlow", "Kubernetes", "Selenium"], "correct": 0 }
+      ]
+    }
+  },
+  {
+    "id": "path-15",
+    "title": "FinTech & Algorithmic Trading Systems",
+    "category": "FinTech",
+    "description": "Build high-frequency trading bots, financial data analysis, risk modeling, and cryptocurrency market APIs.",
+    "skills": ["FinTech", "Python", "Trading", "Financial Modeling", "Data Analysis", "APIs"],
+    "totalHours": 115,
+    "courses": [
+      {
+        "id": "ft1",
+        "title": "Financial Markets & Quantitative Data Analysis",
+        "description": "Time-series analysis, stock pricing, volatility, Sharpe ratio, and Yahoo Finance APIs in Python.",
+        "skills": ["FinTech", "Python", "Data Analysis"],
+        "hours": 30,
+        "prerequisites": []
+      },
+      {
+        "id": "ft2",
+        "title": "Algorithmic Trading Strategies & Backtesting",
+        "description": "Moving average crossovers, RSI indicators, Backtrader framework, and risk management.",
+        "skills": ["Trading", "Python", "Financial Modeling"],
+        "hours": 45,
+        "prerequisites": ["ft1"]
+      },
+      {
+        "id": "ft3",
+        "title": "High-Frequency Execution & Exchange APIs",
+        "description": "WebSocket feeds, REST order execution on Binance/Alpaca APIs, and low-latency Python optimization.",
+        "skills": ["FinTech", "APIs", "Trading"],
+        "hours": 40,
+        "prerequisites": ["ft2"]
+      }
+    ],
+    "quizzes": {
+      "ft1": [
+        { "question": "What financial metric measures risk-adjusted return?", "options": ["Sharpe Ratio", "Bounce Rate", "P/E Ratio", "CPU Load"], "correct": 0 },
+        { "question": "What Python library is standard for time-series financial data analysis?", "options": ["Pandas / NumPy", "React", "Flask", "Unity"], "correct": 0 },
+        { "question": "What does volatility measure in financial markets?", "options": ["Degree of variation of trading price series over time", "Total company revenue", "Number of employees", "Server uptime"], "correct": 0 }
+      ],
+      "ft2": [
+        { "question": "What is backtesting in trading?", "options": ["Testing a trading strategy using historical market data", "Reversing database migrations", "Debugging frontend code", "Testing server backups"], "correct": 0 },
+        { "question": "What technical indicator measures overbought or oversold conditions on a 0-100 scale?", "options": ["RSI (Relative Strength Index)", "Moving Average", "MACD", "Bollinger Bands"], "correct": 0 },
+        { "question": "What is a moving average crossover strategy?", "options": ["Buying when a short-term moving average crosses above a long-term moving average", "Crossing network cables", "Switching database providers", "Migrating cloud regions"], "correct": 0 }
+      ],
+      "ft3": [
+        { "question": "What network protocol is best for real-time streaming order book data?", "options": ["WebSockets", "HTTP GET", "FTP", "SMTP"], "correct": 0 },
+        { "question": "What brokerage or crypto exchange provides developer APIs for algorithmic execution?", "options": ["Alpaca / Binance / Interactive Brokers", "WordPress", "Notion", "Figma"], "correct": 0 },
+        { "question": "Why is execution latency critical in high-frequency trading (HFT)?", "options": ["Milliseconds can mean the difference between profitable execution and slippage/loss", "It looks cool in terminal", "Required by HTML specs", "Saves electricity"], "correct": 0 }
+      ]
+    }
+  },
+  {
+    "id": "path-16",
+    "title": "AR/VR & Spatial Computing Engineering",
+    "category": "Spatial Computing",
+    "description": "Build immersive augmented and virtual reality applications using Unity, OpenXR, WebXR, and VisionOS.",
+    "skills": ["AR/VR", "Spatial Computing", "Unity", "C#", "WebXR", "3D"],
+    "totalHours": 110,
+    "courses": [
+      {
+        "id": "ar1",
+        "title": "Spatial Computing & XR Fundamentals",
+        "description": "Stereoscopic rendering, head tracking, spatial audio, and OpenXR standards.",
+        "skills": ["AR/VR", "Spatial Computing", "3D"],
+        "hours": 30,
+        "prerequisites": []
+      },
+      {
+        "id": "ar2",
+        "title": "Unity XR Interaction Toolkit & VR Development",
+        "description": "Grab interactables, teleportation, hand tracking, and VR controller input mapping.",
+        "skills": ["AR/VR", "Unity", "C#"],
+        "hours": 40,
+        "prerequisites": ["ar1"]
+      },
+      {
+        "id": "ar3",
+        "title": "WebXR & Apple VisionOS Spatial Apps",
+        "description": "Building browser-based immersive experiences with Three.js/WebXR and Swift/RealityKit for Vision Pro.",
+        "skills": ["WebXR", "Spatial Computing", "AR/VR"],
+        "hours": 40,
+        "prerequisites": ["ar2"]
+      }
+    ],
+    "quizzes": {
+      "ar1": [
+        { "question": "What does XR stand for in technology?", "options": ["Extended Reality (encompassing AR, VR, and MR)", "X-Ray Resolution", "Extra Rapid", "XML Rendering"], "correct": 0 },
+        { "question": "What standard provides cross-platform interoperability for VR/AR hardware?", "options": ["OpenXR", "DirectX", "OpenGL", "Vulkan"], "correct": 0 },
+        { "question": "What is stereoscopic vision in VR?", "options": ["Presenting slightly different images to each eye to create depth perception", "Playing audio in stereo speakers", "Recording 360 video", "Color filtering"], "correct": 0 }
+      ],
+      "ar2": [
+        { "question": "What Unity toolkit provides robust VR grab, raycast, and locomotion mechanics?", "options": ["XR Interaction Toolkit (XRI)", "UI Toolkit", "Physics 2D", "Animation Rigging"], "correct": 0 },
+        { "question": "What is spatial audio?", "options": ["Sound that appears to emanate from specific 3D coordinates around the listener", "Maximum volume audio", "Muted sound", "Mono podcast recording"], "correct": 0 },
+        { "question": "How is user movement tracked in room-scale VR?", "options": ["Inside-out or outside-out 6DOF (Six Degrees of Freedom) tracking", "GPS coordinates", "IP address lookup", "Keyboard arrow keys"], "correct": 0 }
+      ],
+      "ar3": [
+        { "question": "What technology enables VR/AR directly inside web browsers without app stores?", "options": ["WebXR API", "ActiveX", "Flash Player", "Silverlight"], "correct": 0 },
+        { "question": "What framework is used by Apple for building 3D spatial experiences on VisionOS?", "options": ["RealityKit / SwiftUI", "Android SDK", "React Native", "Flutter"], "correct": 0 },
+        { "question": "What is passthrough video in mixed reality headsets?", "options": ["Showing real-world camera feeds on internal displays with virtual overlays", "Passing files through USB", "Unlocking doors", "Skipping tutorials"], "correct": 0 }
+      ]
+    }
+  },
+  {
+    "id": "path-17",
+    "title": "Robotics & Autonomous Systems Engineering",
+    "category": "Robotics",
+    "description": "Master Robot Operating System (ROS 2), kinematics, SLAM, computer vision, and autonomous navigation.",
+    "skills": ["Robotics", "ROS 2", "Python", "C++", "Computer Vision", "SLAM"],
+    "totalHours": 135,
+    "courses": [
+      {
+        "id": "rb1",
+        "title": "Robot Operating System (ROS 2) Fundamentals",
+        "description": "Nodes, topics, services, actions, URDF robot modeling, and C++/Python ROS 2 nodes.",
+        "skills": ["Robotics", "ROS 2", "Python"],
+        "hours": 35,
+        "prerequisites": []
+      },
+      {
+        "id": "rb2",
+        "title": "Computer Vision & OpenCV for Robotics",
+        "description": "Image filtering, object detection, YOLO, camera calibration, and depth sensor integration.",
+        "skills": ["Computer Vision", "Python", "Robotics"],
+        "hours": 40,
+        "prerequisites": ["rb1"]
+      },
+      {
+        "id": "rb3",
+        "title": "SLAM & Autonomous Mobile Robot Navigation",
+        "description": "Simultaneous Localization and Mapping (SLAM), LiDAR sensors, Nav2 navigation stack, and path planning.",
+        "skills": ["Robotics", "SLAM", "C++"],
+        "hours": 60,
+        "prerequisites": ["rb2"]
+      }
+    ],
+    "quizzes": {
+      "rb1": [
+        { "question": "What is ROS 2?", "options": ["Robot Operating System - a set of software libraries and tools for building robot applications", "An industrial robot arm", "A programming language", "A Linux kernel extension"], "correct": 0 },
+        { "question": "What are the primary communication paradigms in ROS 2?", "options": ["Topics (publish/subscribe), Services (request/response), and Actions", "HTTP REST and GraphQL", "SQL queries", "FTP and SMTP"], "correct": 0 },
+        { "question": "What format is used to describe robot physical geometry and joints in ROS?", "options": ["URDF (Unified Robot Description Format)", "JSON", "HTML", "CSV"], "correct": 0 }
+      ],
+      "rb2": [
+        { "question": "What library is standard for computer vision tasks in Python?", "options": ["OpenCV", "Pandas", "React", "Express"], "correct": 0 },
+        { "question": "What does YOLO stand for in object detection?", "options": ["You Only Look Once", "Yield Object Location Online", "Your Optimal Learning Operator", "Y-Axis Linear Optimization"], "correct": 0 },
+        { "question": "What sensor provides distance point clouds by emitting laser beams?", "options": ["LiDAR", "Microphone", "Thermometer", "Barometer"], "correct": 0 }
+      ],
+      "rb3": [
+        { "question": "What does SLAM stand for in robotics?", "options": ["Simultaneous Localization and Mapping", "System Link And Motion", "Sequential Linear Actuation Method", "Sensor Logging and Monitoring"], "correct": 0 },
+        { "question": "What is the primary navigation stack in ROS 2 for mobile robots?", "options": ["Nav2 (Navigation 2)", "MoveIt", "OpenCV", "Gazebo"], "correct": 0 },
+        { "question": "What physics simulator is widely paired with ROS 2 for testing robots virtually?", "options": ["Gazebo / Ignition / Webots", "Photoshop", "Blender", "Unity 2D"], "correct": 0 }
+      ]
+    }
+  },
+  {
+    "id": "path-18",
+    "title": "Site Reliability Engineering (SRE) & Observability",
+    "category": "SRE & Observability",
+    "description": "Master Prometheus, Grafana, OpenTelemetry, incident management, chaos engineering, and SLO/SLI metrics.",
+    "skills": ["SRE", "Observability", "Prometheus", "Grafana", "DevOps", "Monitoring"],
+    "totalHours": 100,
+    "courses": [
+      {
+        "id": "sre1",
+        "title": "SRE Principles, SLOs & Incident Management",
+        "description": "Error budgets, Service Level Objectives (SLOs), on-call rotation, post-mortems, and toil reduction.",
+        "skills": ["SRE", "DevOps"],
+        "hours": 25,
+        "prerequisites": []
+      },
+      {
+        "id": "sre2",
+        "title": "Metrics & Monitoring with Prometheus & Grafana",
+        "description": "PromQL querying, time-series metrics collection, alertmanager, and Grafana dashboard visualization.",
+        "skills": ["Observability", "Prometheus", "Grafana", "Monitoring"],
+        "hours": 40,
+        "prerequisites": ["sre1"]
+      },
+      {
+        "id": "sre3",
+        "title": "Distributed Tracing & Chaos Engineering",
+        "description": "OpenTelemetry instrumentation, distributed tracing, Jaeger, and fault injection with Chaos Mesh.",
+        "skills": ["Observability", "SRE", "DevOps"],
+        "hours": 35,
+        "prerequisites": ["sre2"]
+      }
+    ],
+    "quizzes": {
+      "sre1": [
+        { "question": "What is an Error Budget in SRE?", "options": ["The amount of unreliability a service can accumulate before users are impacted and release freezes occur", "Financial budget for cloud servers", "Allowed downtime per year", "Testing time limit"], "correct": 0 },
+        { "question": "What does SLO stand for?", "options": ["Service Level Objective", "System Log Output", "Server Load Optimizer", "Standard Linux Operation"], "correct": 0 },
+        { "question": "What is 'toil' in SRE terminology?", "options": ["Manual, repetitive, operational work devoid of enduring value that scales linearly", "Physical exercise", "Coding new features", "Writing unit tests"], "correct": 0 }
+      ],
+      "sre2": [
+        { "question": "What database and monitoring system uses PromQL for querying time-series data?", "options": ["Prometheus", "MongoDB", "PostgreSQL", "Redis"], "correct": 0 },
+        { "question": "What open-source visualization software is paired with Prometheus to create operational dashboards?", "options": ["Grafana", "Figma", "Tableau", "Photoshop"], "correct": 0 },
+        { "question": "What is metric scraping in Prometheus?", "options": ["Pulling metrics from application HTTP endpoints at regular intervals", "Screen scraping web pages", "Deleting log files", "Scraping database tables"], "correct": 0 }
+      ],
+      "sre3": [
+        { "question": "What is distributed tracing used for?", "options": ["Tracking requests as they propagate across multiple microservices and network hops", "Tracing electrical wiring", "GPS tracking servers", "Debugging local loops"], "correct": 0 },
+        { "question": "What is OpenTelemetry?", "options": ["An open-source observability framework for metrics, logs, and traces", "A telecommunication protocol", "A satellite navigation system", "A network router"], "correct": 0 },
+        { "question": "What is chaos engineering?", "options": ["Deliberately injecting faults into a system to test resilience against turbulent conditions", "Writing sloppy code on purpose", "Server room chaos", "Network cable tangling"], "correct": 0 }
+      ]
+    }
+  },
+  {
+    "id": "path-19",
+    "title": "Natural Language Processing & Generative AI Engineering",
+    "category": "AI & LLMs",
+    "description": "Master transformer fine-tuning, RAG (Retrieval-Augmented Generation), vector databases, LangChain, and LLMOps.",
+    "skills": ["NLP", "Generative AI", "Python", "PyTorch", "Vector Databases", "LangChain"],
+    "totalHours": 120,
+    "courses": [
+      {
+        "id": "gen1",
+        "title": "LLM Fundamentals & Prompt Engineering",
+        "description": "Large language model architectures, token context windows, few-shot prompting, and JSON generation.",
+        "skills": ["Generative AI", "NLP", "Python"],
+        "hours": 25,
+        "prerequisites": []
+      },
+      {
+        "id": "gen2",
+        "title": "Retrieval-Augmented Generation (RAG) & Vector DBs",
+        "description": "Embedding models, chunking strategies, vector search (Pinecone, Chroma, Milvus), and semantic retrieval.",
+        "skills": ["Vector Databases", "Generative AI", "Python"],
+        "hours": 40,
+        "prerequisites": ["gen1"]
+      },
+      {
+        "id": "gen3",
+        "title": "LangChain, LlamaIndex & Agentic Workflows",
+        "description": "Building autonomous AI agents, tool calling, multi-agent frameworks, and LoRA/QLoRA model fine-tuning.",
+        "skills": ["LangChain", "Generative AI", "PyTorch"],
+        "hours": 55,
+        "prerequisites": ["gen2"]
+      }
+    ],
+    "quizzes": {
+      "gen1": [
+        { "question": "What is prompt engineering?", "options": ["The practice of structuring text prompts to effectively guide LLMs to produce desired outputs", "Writing C++ compilers", "Designing database tables", "Formatting CSS styles"], "correct": 0 },
+        { "question": "What determines the maximum input length an LLM can process at once?", "options": ["Context Window (token limit)", "Hard drive storage", "CPU clock speed", "RAM capacity"], "correct": 0 },
+        { "question": "What is few-shot prompting?", "options": ["Providing a few examples of input-output pairs in the prompt before asking the model to solve a new task", "Running tests 3 times", "Taking short coffee breaks", "Flashing BIOS firmware"], "correct": 0 }
+      ],
+      "gen2": [
+        { "question": "What does RAG stand for in Generative AI?", "options": ["Retrieval-Augmented Generation", "Random Attention Graph", "Recursive Algorithm Generator", "Rapid Application Gateway"], "correct": 0 },
+        { "question": "What is the purpose of a vector database (e.g. Pinecone, Chroma)?", "options": ["Storing high-dimensional vector embeddings for fast semantic similarity search", "Storing relational invoices", "Hosting web applications", "Caching DNS queries"], "correct": 0 },
+        { "question": "What is text chunking in RAG pipelines?", "options": ["Splitting large documents into smaller overlapping segments before embedding", "Deleting text files", "Compressing images", "Encrypting database rows"], "correct": 0 }
+      ],
+      "gen3": [
+        { "question": "What framework is widely used for building LLM applications and chaining components?", "options": ["LangChain / LlamaIndex", "React", "Docker", "JUnit"], "correct": 0 },
+        { "question": "What is an AI agent?", "options": ["An autonomous system powered by an LLM that can use tools, reason, and execute multi-step tasks", "A human customer support rep", "A background cron job", "A firewall router"], "correct": 0 },
+        { "question": "What is QLoRA used for?", "options": ["Efficient parameter-efficient fine-tuning (PEFT) of LLMs using quantization", "Querying relational databases", "Quick loading React apps", "Quantum computing encryption"], "correct": 0 }
+      ]
+    }
+  },
+  {
+    "id": "path-20",
+    "title": "Enterprise Software Engineering & Distributed Systems",
+    "category": "Enterprise",
+    "description": "Master Java Spring Boot, enterprise design patterns, event-driven architecture with Kafka, and cloud-native microservices.",
+    "skills": ["Java", "Spring Boot", "Enterprise", "Microservices", "Kafka", "Architecture"],
+    "totalHours": 130,
+    "courses": [
+      {
+        "id": "ent1",
+        "title": "Java EE & Spring Boot Fundamentals",
+        "description": "Dependency injection, Spring MVC, Spring Data JPA, Hibernate ORM, and REST APIs in Java.",
+        "skills": ["Java", "Spring Boot", "Enterprise"],
+        "hours": 35,
+        "prerequisites": []
+      },
+      {
+        "id": "ent2",
+        "title": "Enterprise Design Patterns & Security",
+        "description": "Gang of Four design patterns, Spring Security, OAuth2/OIDC, JWT authentication, and transactional integrity.",
+        "skills": ["Enterprise", "Java", "Architecture"],
+        "hours": 40,
+        "prerequisites": ["ent1"]
+      },
+      {
+        "id": "ent3",
+        "title": "Cloud-Native Microservices & Event-Driven Architecture",
+        "description": "Spring Cloud, Eureka service discovery, API gateways, Resilience4j circuit breakers, and Kafka event streaming.",
+        "skills": ["Microservices", "Kafka", "Spring Boot", "Enterprise"],
+        "hours": 55,
+        "prerequisites": ["ent2"]
+      }
+    ],
+    "quizzes": {
+      "ent1": [
+        { "question": "What core principle does Spring Framework pioneer for loose coupling?", "options": ["Dependency Injection (Inversion of Control)", "Global variables", "Hardcoded pointers", "Direct object instantiation"], "correct": 0 },
+        { "question": "What is Hibernate in the Java ecosystem?", "options": ["An Object-Relational Mapping (ORM) framework", "A web server", "A CSS preprocessor", "A database backup tool"], "correct": 0 },
+        { "question": "What annotation marks a REST controller in Spring Boot?", "options": ["@RestController", "@WebRoute", "@ApiEndpoint", "@ServerClass"], "correct": 0 }
+      ],
+      "ent2": [
+        { "question": "What enterprise security framework integrates seamlessly with Spring Boot?", "options": ["Spring Security", "Passport.js", "Django Auth", "Express Passport"], "correct": 0 },
+        { "question": "What is ACID compliance in database transactions?", "options": ["Atomicity, Consistency, Isolation, Durability", "Async, Concurrent, Indexed, Distributed", "Authentication, Cryptography, Integrity, Delivery", "Automatic Code Integration Deployment"], "correct": 0 },
+        { "question": "What design pattern ensures a class has only one instance and provides a global point of access?", "options": ["Singleton Pattern", "Factory Pattern", "Observer Pattern", "Strategy Pattern"], "correct": 0 }
+      ],
+      "ent3": [
+        { "question": "What Spring Cloud component provides client-side service discovery?", "options": ["Eureka / Consul", "Redis", "Nginx", "Docker Swarm"], "correct": 0 },
+        { "question": "What library provides fault tolerance and circuit breaking in Spring Boot?", "options": ["Resilience4j", "Lodash", "Axios", "Mongoose"], "correct": 0 },
+        { "question": "What is event-driven architecture?", "options": ["An architectural pattern where decoupled services communicate by producing and consuming asynchronous events", "An event calendar app", "Synchronous HTTP polling", "Batch nightly jobs"], "correct": 0 }
+      ]
+    }
+  }
+]

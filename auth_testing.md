@@ -1,0 +1,3 @@
+# Authentication Testing Playbook
+
+Use the external `REACT_APP_BACKEND_URL` and test email/password registration, login, `/api/auth/me`, logout, invalid credentials, and protected route rejection. The application supports an access JWT in an httpOnly cookie and also returns a short-lived token for browser API authorization. Verify user progress is isolated by `userId`, password hashes are never returned, and MongoDB `users.email` is unique.

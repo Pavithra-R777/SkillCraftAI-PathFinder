@@ -1,0 +1,29 @@
+{
+  "typography": {
+    "heading_font": "Cabinet Grotesk, sans-serif",
+    "body_font": "Inter, sans-serif",
+    "mono_font": "JetBrains Mono, monospace"
+  },
+  "colors": {
+    "primary": "#6366f1",
+    "primary_dark": "#4f46e5",
+    "background": "#0f172a",
+    "surface": "#1e293b",
+    "border": "#334155",
+    "text_primary": "#f8fafc",
+    "text_secondary": "#94a3b8"
+  },
+  "visual_enhancers": {
+    "glassmorphism": "backdrop-blur-xl bg-slate-900/80 border border-slate-700/50 shadow-2xl",
+    "glow": "shadow-[0_0_25px_rgba(99,102,241,0.25)]",
+    "rounded": "rounded-xl"
+  },
+  "component_path": "/app/frontend/src/components",
+  "instructions_to_main_agent": "Build a robust Node/Express/MongoDB backend and React frontend adhering strictly to the user prompt and learning platform requirements. Ensure JWT auth, 20 learning paths with TF-IDF cosine recommendation, prerequisite unlocking, course skip logic, 3-question quiz gate, and persistent user progress.",
+  "universal_guidelines": [
+    "Never use full transparent backgrounds in headers or overlays.",
+    "Add data-testid attributes to all interactive and key informational elements.",
+    "Ensure all interactive elements have proper hover and focus states.",
+    "Maintain responsive grid layouts and clean visual typography."
+  ]
+}

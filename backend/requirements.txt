@@ -1,0 +1,12 @@
+pytest
+motor
+pymongo
+email-validator
+pydantic
+numpy
+scikit-learn
+pyjwt
+bcrypt
+python-dotenv
+uvicorn
+fastapi
