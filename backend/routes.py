@@ -71,8 +71,10 @@ def progress_payload(user, path):
     courses = path["courses"]
     completed_path = [c for c in courses if c["id"] in completed]
     skipped_path = [c for c in courses if c["id"] in skipped]
-    gap = perform_skill_gap_analysis(user.get("skills", []), path)
-    acquired = sorted(set(gap["acquired_skills"] + [s for c in completed_path for s in c["skills"]]))
+    earned_skills = [s for c in completed_path + skipped_path for s in c["skills"]]
+    effective_skills = list(user.get("skills", [])) + earned_skills
+    gap = perform_skill_gap_analysis(effective_skills, path)
+    acquired = sorted(set(gap["acquired_skills"] + earned_skills))
     total = len(courses)
     stats = {
         "totalCourses": total,
