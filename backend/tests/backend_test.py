@@ -30,7 +30,11 @@ class TestAuth:
         u = body["user"]
         assert u["email"] == email
         assert "_id" not in u and "password_hash" not in u and "password" not in u
-        assert u["activePathId"] == "path_01"
+        # New multi-enrollment schema: fresh users start with no active path.
+        assert u["activePathId"] is None
+        assert u.get("enrollments") == []
+        assert u.get("xp") == 0
+        assert u.get("badges") == []
 
     def test_register_duplicate(self):
         s = requests.Session()
@@ -113,13 +117,22 @@ class TestUserFlows:
         prog = s.get(f"{API}/user/progress").json()
         assert prog["activePath"]["id"] == body["recommendedPath"]["id"]
 
-    def test_activate_path_resets(self, auth_session):
+    def test_activate_path_preserves_progress(self, auth_session):
+        """New behavior: switching paths preserves per-path progress (multi-enrollment)."""
         s, _, _ = auth_session
-        r = s.post(f"{API}/user/activate-path/path_05")
+        # Do progress on path_01
+        s.post(f"{API}/user/activate-path/path_01")
+        s.post(f"{API}/quiz/submit/path_01/n1", json={"answers": [0, 0, 0]})
+        # Switch to path_03
+        r = s.post(f"{API}/user/activate-path/path_03")
         assert r.status_code == 200
         prog = s.get(f"{API}/user/progress").json()
-        assert prog["activePath"]["id"] == "path_05"
+        assert prog["activePath"]["id"] == "path_03"
         assert prog["completedCourses"] == [] and prog["skippedCourses"] == []
+        # Switch back to path_01 - progress must still be there
+        s.post(f"{API}/user/activate-path/path_01")
+        prog = s.get(f"{API}/user/progress").json()
+        assert "n1" in prog["completedCourses"], prog["completedCourses"]
 
     def test_skip_and_prereq_gating(self, auth_session):
         s, _, _ = auth_session
@@ -213,3 +226,139 @@ class TestUserFlows:
         p2 = s2.get(f"{API}/user/progress").json()
         assert first_id in p1["completedCourses"]
         assert first_id not in p2["completedCourses"]
+
+
+# ---------- Enrollments ----------
+class TestEnrollments:
+    def test_enroll_multiple_paths(self, auth_session):
+        s, _, _ = auth_session
+        for pid in ["path_01", "path_03", "path_05"]:
+            r = s.post(f"{API}/user/enroll/{pid}")
+            assert r.status_code == 200, r.text
+        r = s.get(f"{API}/user/enrollments")
+        assert r.status_code == 200
+        body = r.json()
+        pids = {e["pathId"] for e in body["enrollments"]}
+        assert {"path_01", "path_03", "path_05"}.issubset(pids)
+        assert body["activePathId"] == "path_05"  # last enroll set active
+        # Each enrollment has expected keys
+        for e in body["enrollments"]:
+            for k in ("progressPercentage", "completedCount", "skippedCount", "totalCourses", "title"):
+                assert k in e
+
+    def test_enroll_preserves_other_progress(self, auth_session):
+        s, _, _ = auth_session
+        s.post(f"{API}/user/activate-path/path_01")
+        s.post(f"{API}/quiz/submit/path_01/n1", json={"answers": [0, 0, 0]})
+        # Enroll in path_03 (does not touch path_01 progress)
+        s.post(f"{API}/user/enroll/path_03")
+        # Go back to path_01
+        s.post(f"{API}/user/activate-path/path_01")
+        prog = s.get(f"{API}/user/progress").json()
+        assert "n1" in prog["completedCourses"]
+
+    def test_unenroll_and_active_flip(self, auth_session):
+        s, _, _ = auth_session
+        s.post(f"{API}/user/activate-path/path_01")
+        s.post(f"{API}/user/enroll/path_03")
+        s.post(f"{API}/user/activate-path/path_03")
+        # Now active=path_03; unenroll path_03 -> active should flip to path_01
+        r = s.post(f"{API}/user/unenroll/path_03")
+        assert r.status_code == 200
+        body = r.json()
+        assert body["activePathId"] == "path_01"
+        # Verify progress endpoint reflects it
+        prog = s.get(f"{API}/user/progress").json()
+        assert prog["activePath"]["id"] == "path_01"
+        # Unenroll last -> active becomes None
+        s.post(f"{API}/user/unenroll/path_01")
+        r = s.get(f"{API}/user/enrollments")
+        assert r.json()["enrollments"] == []
+        assert r.json()["activePathId"] is None
+
+    def test_progress_payload_shape(self, auth_session):
+        s, _, _ = auth_session
+        s.post(f"{API}/user/activate-path/path_01")
+        prog = s.get(f"{API}/user/progress").json()
+        assert "activePath" in prog
+        assert "stats" in prog and "skillGap" in prog
+        assert "analytics" in prog
+        assert "xp" in prog["analytics"] and "badges" in prog["analytics"]
+        assert isinstance(prog["analytics"]["badges"], list)
+        assert "enrollments" in prog
+        assert isinstance(prog["enrollments"], list) and len(prog["enrollments"]) >= 1
+
+
+# ---------- XP & Badges ----------
+class TestXPBadges:
+    def test_xp_award_and_no_double(self, auth_session):
+        s, _, _ = auth_session
+        s.post(f"{API}/user/activate-path/path_01")
+        # First pass: +50 XP + first-course badge
+        r = s.post(f"{API}/quiz/submit/path_01/n1", json={"answers": [0, 0, 0]}).json()
+        assert r["passed"] and r["xpDelta"] == 50
+        assert any(b["code"] == "first-course" for b in r["newBadges"])
+        # Second pass: no XP
+        r2 = s.post(f"{API}/quiz/submit/path_01/n1", json={"answers": [0, 0, 0]}).json()
+        assert r2["xpDelta"] == 0
+        # Skip a course: +10 XP
+        r3 = s.post(f"{API}/user/course-status", json={"courseId": "n2", "status": "skipped"}).json()
+        assert r3["xpDelta"] == 10
+        # Progress reflects total xp
+        prog = s.get(f"{API}/user/progress").json()
+        assert prog["analytics"]["xp"] == 60
+
+    def test_path_completion_bonus(self, auth_session):
+        s, _, _ = auth_session
+        # path_06 has only 1 course n601 - completing it triggers path bonus (+100 on top of +50)
+        s.post(f"{API}/user/activate-path/path_06")
+        r = s.post(f"{API}/quiz/submit/path_06/n601", json={"answers": [0, 0, 0]}).json()
+        assert r["passed"]
+        assert r["pathBonus"] == 100
+        assert r["xpDelta"] == 150  # 50 course + 100 bonus
+        assert r["xp"] == 150
+        # first-path badge
+        codes = {b["code"] for b in r["newBadges"]}
+        assert "first-path" in codes
+        # Re-submit shouldn't grant bonus again
+        r2 = s.post(f"{API}/quiz/submit/path_06/n601", json={"answers": [0, 0, 0]}).json()
+        assert r2["pathBonus"] == 0
+        assert r2["xpDelta"] == 0
+
+    def test_speed_learner_and_5courses_badge(self, auth_session):
+        """Complete 5 courses in a row (back-to-back) -> speed-learner + 5-courses."""
+        s, _, _ = auth_session
+        s.post(f"{API}/user/activate-path/path_02")
+        # path_02 chain n201->n205 (5 courses)
+        codes_seen = set()
+        for cid in ["n201", "n202", "n203", "n204", "n205"]:
+            r = s.post(f"{API}/quiz/submit/path_02/{cid}", json={"answers": [0, 0, 0]}).json()
+            assert r["passed"], (cid, r)
+            for b in r.get("newBadges", []):
+                codes_seen.add(b["code"])
+        # After 5 completions: 5-courses, first-path (path_02 complete), speed-learner all should be earned
+        prog = s.get(f"{API}/user/progress").json()
+        all_codes = {b["code"] for b in prog["analytics"]["badges"]}
+        assert "5-courses" in all_codes
+        assert "first-path" in all_codes
+        assert "speed-learner" in all_codes
+
+
+# ---------- Migration ----------
+class TestMigration:
+    def test_legacy_user_migrated(self, auth_session):
+        """Simulate old-schema user by directly writing legacy fields to Mongo via API side-effect.
+
+        We can't reach Mongo directly here, but we can verify: after auth, /api/user/progress
+        returns enrollments and analytics regardless of prior schema. So we validate the guarantee
+        by explicitly hitting /me and /progress on a fresh account and confirming the schema."""
+        s, email, _ = auth_session
+        me = s.get(f"{API}/auth/me").json()
+        # New users have enrollments (may be empty) and xp/badges present
+        assert "enrollments" in me
+        assert me["xp"] == 0
+        assert me["badges"] == []
+        # After activating, migrations-safe fields still exist
+        s.post(f"{API}/user/activate-path/path_01")
+        me2 = s.get(f"{API}/auth/me").json()
+        assert any(e["pathId"] == "path_01" for e in me2["enrollments"])

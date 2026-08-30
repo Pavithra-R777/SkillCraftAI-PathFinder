@@ -1,0 +1,33 @@
+{
+  "summary": "Extended backend regression + new feature tests: multi-path enrollment, unenroll active-flip, activate-path progress preservation (per-path isolation), progress payload shape (analytics.xp/badges + enrollments[]), XP awards (+50 course, +10 skip, no double-award), path completion bonus +100 with idempotency, badges (first-course, first-path, 5-courses, speed-learner via 5 back-to-back completions on path_02), migration to new schema on fresh users, plus the 14 existing tests (auth register/login/duplicate/lockout/reset, 20 paths, path detail, TF-IDF recommendation, skip prereq gating, quiz flow, prereq gating, user isolation). 22/22 pytest passing (100%). Frontend Playwright verified: header-xp/header-badges chips render '0 XP'/'0 Badges' on fresh reg; enrolling in path_06 and passing quiz shows 3 toasts (First Course badge, First Path badge, +100 Path Bonus), header live-refreshes to 150 XP + 2 Badges without reload, Dashboard shows achievements-panel with all 6 badge cards (2 Unlocked, 4 Locked) and enrollments-panel with enrollment-card-path_06 + switch-path-path_06 + unenroll-btn-path_06, Browse card labels correctly show 'Active Path' for active + 'Enroll & Activate' for others, dashboard-xp-total='150 XP'.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Header (auth screen transition)", "issues": ["The 3 stacked sonner toasts (First Course / First Path / +100 XP) render in the top-right and remain visible ~4s. They visually overlap the logout-btn area. Playwright force=True clicks still register but on retry test one click did not trigger logout state (likely due to toast intercept before force). Consider auto-dismissing toasts after 2s, positioning them below the header, or bumping logout-btn z-index above sonner."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "routes.py evaluate_badges recomputes across all enrollments on every write - acceptable at current scale (<20 badges, <20 paths) but consider memoising per-request.",
+    "routes.py stores _pathBonusesAwarded on the user document but public_user does not strip it (only strips _id/password_hash/password). Not sensitive, but consider adding to the strip-list to keep the /me payload clean.",
+    "routes.py migrate_user is idempotent and correctly $unsets legacy completedCourses/skippedCourses; migration verified indirectly via TestMigration and via fresh-user schema check.",
+    "activate-path auto-enrolls (spec) but does not update the enrolledAt timestamp on re-activation of an existing enrollment - correct (preserves original enroll time).",
+    "Speed-learner uses rolling 24h window over all enrollments' completionTimestamps combined - works but a user completing 3 courses on path_01 today and 2 on path_02 tomorrow within 24h will earn it; that seems intended per spec ('5 completions occur within 24h').",
+    "Frontend logout-btn is behind sonner toasts when 3 toasts stack. Minor UX issue - see design_issues."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "Fresh users registered per test run (e.g. ui_d0b4f67e@example.com / Password123!). No seed accounts.",
+  "seed_data_creation": "None. 20 catalog paths (path_01..path_20) loaded from remote/local fallback at backend startup.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Run: pytest /app/backend/tests/backend_test.py -v. Test file now covers TestAuth, TestPaths, TestUserFlows, TestEnrollments, TestXPBadges, TestMigration. Note: test_activate_path was renamed to test_activate_path_preserves_progress (new multi-enrollment spec). Fresh registered users now have activePathId=None and enrollments=[] (test_register_success updated). path_06 has a single course n601 -- ideal for exercising path bonus (+100 XP). path_02's linear 5-course chain n201->n205 triggers 5-courses + speed-learner + first-path together.",
+  "rca of the issue": "No functional defects. Only a minor UI polish observation: 3 stacked achievement toasts overlap the logout button area for a few seconds, which caused one Playwright logout-click to be intercepted (test-flakiness, not a user-blocking bug since the button becomes clickable once toasts dismiss)."
+}

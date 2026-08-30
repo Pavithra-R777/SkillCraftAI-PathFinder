@@ -3,7 +3,7 @@ import axios from "axios";
 import { 
   Sparkles, BookOpen, CheckCircle2, Award, User, LogOut, Compass, 
   Layers, CheckSquare, Square, ChevronRight, Play, RefreshCw, AlertCircle, 
-  Check, Lock, Unlock, BarChart3, Target, ShieldCheck, Flame
+  Check, Lock, Unlock, BarChart3, Target, ShieldCheck, Flame, Trophy, Zap, Star, Trash2
 } from "lucide-react";
 import { toast, Toaster } from "sonner";
 
@@ -151,14 +151,26 @@ export default function App() {
   const handleToggleSkip = async (courseId, isCurrentlySkipped) => {
     try {
       const newStatus = isCurrentlySkipped ? "reset" : "skipped";
-      await axios.post(`${API}/user/course-status`, {
+      const res = await axios.post(`${API}/user/course-status`, {
         courseId,
         status: newStatus
       });
-      toast.info(isCurrentlySkipped ? "Course un-skipped" : "Course marked KNOWN — NOT MANDATORY");
+      const msg = isCurrentlySkipped ? "Course un-skipped" : `Course marked KNOWN — NOT MANDATORY (+${res.data.xpDelta || 0} XP)`;
+      toast.info(msg);
+      (res.data.newBadges || []).forEach((b) => toast.success(`🏅 Badge Unlocked — ${b.label}`));
       fetchUserData();
     } catch (e) {
       toast.error(apiError(e, "Failed to update course status"));
+    }
+  };
+
+  const handleUnenroll = async (pathId) => {
+    try {
+      await axios.post(`${API}/user/unenroll/${pathId}`);
+      toast.info("Un-enrolled from path");
+      fetchUserData();
+    } catch (e) {
+      toast.error(apiError(e, "Failed to un-enroll"));
     }
   };
 
@@ -193,7 +205,9 @@ export default function App() {
       });
       setQuizResult(res.data);
       if (res.data.passed) {
-        toast.success("🎉 Quiz Passed! Course marked completed.");
+        toast.success(`🎉 Quiz Passed! +${res.data.xpDelta || 0} XP`);
+        if (res.data.pathBonus > 0) toast.success(`🏆 Path Complete Bonus: +${res.data.pathBonus} XP`);
+        (res.data.newBadges || []).forEach((b) => toast.success(`🏅 Badge Unlocked — ${b.label}`));
         fetchUserData();
       } else {
         toast.error("❌ Quiz Failed. You need at least 2/3 correct to pass.");
@@ -236,7 +250,7 @@ export default function App() {
   if (!token) {
     return (
       <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-center py-12 sm:px-6 lg:px-8 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/30 via-slate-950 to-slate-950">
-        <Toaster position="top-right" richColors />
+        <Toaster position="top-right" richColors duration={2500} offset="80px" />
         <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
           <div className="inline-flex items-center justify-center p-3 bg-indigo-600/20 border border-indigo-500/30 rounded-2xl mb-4 text-indigo-400 shadow-[0_0_20px_rgba(99,102,241,0.2)]">
             <Sparkles className="h-8 w-8" />
@@ -328,10 +342,14 @@ export default function App() {
   const completedCourses = progressData?.completedCourses || [];
   const skippedCourses = progressData?.skippedCourses || [];
   const skillGap = progressData?.skillGap || { acquired_skills: [], missing_skills: [], gap_percentage: 0 };
+  const enrollments = progressData?.enrollments || [];
+  const xp = progressData?.analytics?.xp ?? 0;
+  const badges = progressData?.analytics?.badges ?? [];
+  const enrolledPathIds = new Set(enrollments.map((e) => e.pathId));
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
-      <Toaster position="top-right" richColors />
+      <Toaster position="top-right" richColors duration={2500} offset="80px" />
 
       {/* Top Navbar */}
       <header className="sticky top-0 z-50 bg-slate-900/80 backdrop-blur-xl border-b border-slate-800/80 px-6 py-4 flex items-center justify-between">
@@ -382,7 +400,15 @@ export default function App() {
         </nav>
 
         {/* User Menu & Logout */}
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-3">
+          <div data-testid="header-xp" className="hidden md:flex items-center space-x-2 px-3 py-1.5 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-300">
+            <Zap className="w-4 h-4" />
+            <span className="text-sm font-bold">{xp} XP</span>
+          </div>
+          <div data-testid="header-badges" className="hidden md:flex items-center space-x-2 px-3 py-1.5 bg-purple-500/10 border border-purple-500/30 rounded-xl text-purple-300">
+            <Trophy className="w-4 h-4" />
+            <span className="text-sm font-bold">{badges.length} Badge{badges.length === 1 ? "" : "s"}</span>
+          </div>
           <div className="hidden lg:block text-right">
             <p className="text-sm font-medium text-white">{user?.name || user?.email}</p>
             <p className="text-xs text-indigo-400 font-mono">{user?.email}</p>
@@ -553,10 +579,114 @@ export default function App() {
                 </div>
               </div>
             </div>
+
+            {/* Achievements: XP + Badges */}
+            <div data-testid="achievements-panel" className="bg-slate-900/80 border border-slate-800 rounded-3xl p-8 shadow-xl">
+              <div className="flex items-center justify-between mb-6">
+                <div>
+                  <h3 className="text-xl font-bold text-white flex items-center space-x-2">
+                    <Trophy className="w-5 h-5 text-amber-400" />
+                    <span>Achievements & Rewards</span>
+                  </h3>
+                  <p className="text-xs text-slate-400 mt-1">Earn XP by completing courses and unlock badges as you level up.</p>
+                </div>
+                <div className="flex items-center space-x-2 px-4 py-2 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-300">
+                  <Zap className="w-5 h-5" />
+                  <span data-testid="dashboard-xp-total" className="text-xl font-extrabold">{xp} XP</span>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                {["first-course","first-path","5-courses","10-courses","skill-master","speed-learner"].map((code) => {
+                  const earned = badges.find((b) => b.code === code);
+                  const meta = {
+                    "first-course": { label: "First Course", desc: "Complete 1 course" },
+                    "first-path": { label: "First Path", desc: "Complete a path" },
+                    "5-courses": { label: "5 Courses", desc: "Complete 5 courses" },
+                    "10-courses": { label: "10 Courses", desc: "Complete 10 courses" },
+                    "skill-master": { label: "Skill Master", desc: "All path skills" },
+                    "speed-learner": { label: "Speed Learner", desc: "5 in 24 hours" },
+                  }[code];
+                  return (
+                    <div
+                      key={code}
+                      data-testid={`badge-${code}`}
+                      className={`p-4 rounded-2xl border text-center transition-all ${earned ? "bg-amber-500/10 border-amber-500/40 text-amber-200 shadow-[0_0_15px_rgba(245,158,11,0.15)]" : "bg-slate-950 border-slate-800 text-slate-500"}`}
+                    >
+                      <div className={`mx-auto w-12 h-12 flex items-center justify-center rounded-xl ${earned ? "bg-amber-500/20 text-amber-300" : "bg-slate-900 text-slate-600"}`}>
+                        <Star className="w-6 h-6" />
+                      </div>
+                      <p className="text-xs font-bold mt-2">{meta.label}</p>
+                      <p className="text-[10px] mt-1 opacity-80">{meta.desc}</p>
+                      {earned ? (
+                        <span className="mt-2 inline-block text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/30">Unlocked</span>
+                      ) : (
+                        <span className="mt-2 inline-block text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Locked</span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* My Enrolled Paths */}
+            {enrollments.length > 0 && (
+              <div data-testid="enrollments-panel" className="bg-slate-900/80 border border-slate-800 rounded-3xl p-8 shadow-xl">
+                <div className="flex items-center justify-between mb-6">
+                  <div>
+                    <h3 className="text-xl font-bold text-white flex items-center space-x-2">
+                      <Layers className="w-5 h-5 text-indigo-400" />
+                      <span>My Enrolled Paths ({enrollments.length})</span>
+                    </h3>
+                    <p className="text-xs text-slate-400 mt-1">Switch between paths — progress is preserved per path.</p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {enrollments.map((e) => {
+                    const isActive = e.pathId === activePath?.id;
+                    return (
+                      <div
+                        key={e.pathId}
+                        data-testid={`enrollment-card-${e.pathId}`}
+                        className={`bg-slate-950 border rounded-2xl p-5 transition-all ${isActive ? "border-indigo-500 shadow-[0_0_15px_rgba(99,102,241,0.2)]" : "border-slate-800 hover:border-slate-700"}`}
+                      >
+                        <div className="flex items-start justify-between mb-2">
+                          <span className="px-2 py-0.5 bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 rounded text-[10px] font-semibold">{e.category}</span>
+                          {isActive && <span className="px-2 py-0.5 bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 rounded text-[10px] font-bold">Active</span>}
+                        </div>
+                        <h4 className="text-sm font-bold text-white leading-snug">{e.title}</h4>
+                        <div className="mt-3 w-full bg-slate-900 rounded-full h-1.5 overflow-hidden border border-slate-800">
+                          <div className="bg-indigo-500 h-full rounded-full transition-all" style={{ width: `${e.progressPercentage}%` }}></div>
+                        </div>
+                        <div className="mt-2 flex items-center justify-between text-[10px] font-mono text-slate-400">
+                          <span>{e.completedCount}✓ / {e.skippedCount}⇥ / {e.totalCourses}</span>
+                          <span>{e.progressPercentage}%</span>
+                        </div>
+                        <div className="mt-3 flex gap-2">
+                          <button
+                            data-testid={`switch-path-${e.pathId}`}
+                            disabled={isActive}
+                            onClick={() => handleActivatePath(e.pathId)}
+                            className={`flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${isActive ? "bg-slate-800 text-slate-500 cursor-default" : "bg-indigo-600 hover:bg-indigo-500 text-white"}`}
+                          >
+                            {isActive ? "Active" : "Switch"}
+                          </button>
+                          <button
+                            data-testid={`unenroll-btn-${e.pathId}`}
+                            onClick={() => handleUnenroll(e.pathId)}
+                            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-red-600/20 hover:text-red-400 text-slate-400 border border-slate-800 transition-all"
+                            title="Un-enroll (progress is deleted)"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         )}
-
-        {/* TAB 2: MY ROADMAP */}
         {activeTab === "roadmap" && (
           <div data-testid="roadmap-view" className="space-y-8 animate-fadeIn">
             <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-8 shadow-xl flex flex-col md:flex-row md:items-center md:justify-between gap-6">
@@ -731,9 +861,13 @@ export default function App() {
                         <span className="px-3 py-1 bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 rounded-full text-xs font-semibold">
                           {path.category}
                         </span>
-                        {isActive && (
+                        {isActive ? (
                           <span className="px-2.5 py-1 bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 rounded-full text-xs font-bold">
                             Active Path
+                          </span>
+                        ) : enrolledPathIds.has(path.id) && (
+                          <span className="px-2.5 py-1 bg-indigo-500/20 border border-indigo-500/40 text-indigo-200 rounded-full text-xs font-bold">
+                            Enrolled
                           </span>
                         )}
                       </div>
@@ -762,10 +896,12 @@ export default function App() {
                         className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
                           isActive
                             ? 'bg-slate-800 text-slate-400 cursor-default border border-slate-700'
+                            : enrolledPathIds.has(path.id)
+                            ? 'bg-indigo-600/80 hover:bg-indigo-500 text-white shadow'
                             : 'bg-indigo-600 hover:bg-indigo-500 text-white shadow'
                         }`}
                       >
-                        {isActive ? 'Active Path' : 'Activate Path'}
+                        {isActive ? 'Active Path' : enrolledPathIds.has(path.id) ? 'Switch to Path' : 'Enroll & Activate'}
                       </button>
                     </div>
                   </div>
