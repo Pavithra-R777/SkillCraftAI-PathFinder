@@ -9,7 +9,8 @@ import jwt
 from models import UserRegister, UserLogin, ProfileSetup, QuizSubmit, ProgressUpdate, AssistantAsk
 from catalog_source import ALL_PATHS
 from recommendation import recommend_path, perform_skill_gap_analysis
-from emergentintegrations.llm.chat import LlmChat, UserMessage
+#from emergentintegrations.llm.chat import LlmChat, UserMessage
+from google import genai
 
 router = APIRouter()
 JWT_ALGORITHM = "HS256"
