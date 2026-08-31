@@ -105,6 +105,7 @@ docker run -d --name skillcraft-mongo -p 27017:27017 mongo:6
    DB_NAME="skillcraft"
    CORS_ORIGINS="http://localhost:3000"
    JWT_SECRET="replace-with-a-long-random-string"
+   GEMINI_API_KEY=your_key_here
    ```
    Generate a strong `JWT_SECRET`:
    ```bash
