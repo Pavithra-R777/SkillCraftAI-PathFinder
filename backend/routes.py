@@ -6,9 +6,10 @@ import uuid
 import bcrypt
 import jwt
 
-from models import UserRegister, UserLogin, ProfileSetup, QuizSubmit, ProgressUpdate
+from models import UserRegister, UserLogin, ProfileSetup, QuizSubmit, ProgressUpdate, AssistantAsk
 from catalog_source import ALL_PATHS
 from recommendation import recommend_path, perform_skill_gap_analysis
+from emergentintegrations.llm.chat import LlmChat, UserMessage
 
 router = APIRouter()
 JWT_ALGORITHM = "HS256"
@@ -330,6 +331,7 @@ async def update_profile(input: ProfileSetup, payload=Depends(verify_jwt)):
             "skills": input.skills,
             "experienceLevel": input.experienceLevel,
             "goal": input.goal,
+            "interests": input.interests or "",
             "activePathId": path["id"],
             "enrollments": user["enrollments"],
         }},
@@ -515,3 +517,85 @@ async def submit_quiz(path_id: str, course_id: str, input: QuizSubmit, payload=D
         "pathBonus": path_bonus,
         "newBadges": new_badges_list,
     }
+
+# ---------- Assistant (Gemini via Emergent LLM key) ----------
+def _build_assistant_context(user, active_path):
+    completed = []
+    skipped = []
+    active_enr = get_enrollment(user, active_path["id"]) if active_path else None
+    if active_enr:
+        completed = active_enr["completedCourses"]
+        skipped = active_enr["skippedCourses"]
+    gap = perform_skill_gap_analysis(
+        list(user.get("skills", [])) + [s for c in active_path["courses"] if c["id"] in completed + skipped for s in c["skills"]],
+        active_path,
+    ) if active_path else {"acquired_skills": [], "missing_skills": [], "gap_percentage": 0}
+    unlocked_next = []
+    if active_path:
+        for c in active_path["courses"]:
+            if c["id"] in completed or c["id"] in skipped:
+                continue
+            if is_unlocked(c, completed, skipped):
+                unlocked_next.append({"id": c["id"], "title": c["title"], "hours": c["hours"], "skills": c["skills"], "prerequisites": c["prerequisites"]})
+    return {
+        "name": user.get("name"),
+        "goal": user.get("goal") or "",
+        "interests": user.get("interests") or "",
+        "experienceLevel": user.get("experienceLevel"),
+        "declaredSkills": user.get("skills", []),
+        "xp": user.get("xp", 0),
+        "badges": [b["code"] for b in user.get("badges", [])],
+        "activePath": {
+            "id": active_path["id"], "title": active_path["title"], "category": active_path["category"],
+            "description": active_path["description"], "totalCourses": len(active_path["courses"]),
+            "totalHours": active_path["totalHours"], "skills": active_path["skills"],
+        } if active_path else None,
+        "completedCourses": [{"id": c["id"], "title": c["title"], "skills": c["skills"]} for c in (active_path["courses"] if active_path else []) if c["id"] in completed],
+        "skippedCourses": [{"id": c["id"], "title": c["title"], "skills": c["skills"]} for c in (active_path["courses"] if active_path else []) if c["id"] in skipped],
+        "acquiredSkills": gap["acquired_skills"],
+        "missingSkills": gap["missing_skills"],
+        "gapPercentage": gap["gap_percentage"],
+        "nextUnlockedCourses": unlocked_next[:5],
+        "enrollments": [{"pathId": e["pathId"], "completed": len(e["completedCourses"]), "skipped": len(e["skippedCourses"])} for e in user.get("enrollments", [])],
+    }
+
+ASSISTANT_SYSTEM = (
+    "You are 'Ask SkillCraft AI', a concise, friendly learning coach embedded in the SkillCraft AI Learning Platform. "
+    "Answer ONLY using the JSON context provided about THIS learner. If a piece of data (e.g. their goal or skills) is missing, briefly say what to update. "
+    "Keep responses short: 2-5 sentences OR a tight bulleted list (no more than 5 bullets). Never invent courses, skills, or badges. "
+    "When asked 'Why this path?', synthesize a reason by comparing the learner's goal, interests, declaredSkills, experienceLevel, acquiredSkills and gapPercentage against activePath.title/category/skills. Do NOT say 'the context does not specify why' — instead build the answer yourself from those signals. "
+    "When asked what to learn next, pick from 'nextUnlockedCourses' (prefer the first). "
+    "When asked 'can I skip X?': explain KNOWN/skip satisfies prerequisites but does NOT count as completed and does NOT grant the +50 course XP (only +10 for skipping). "
+    "When asked about skill gaps, use acquiredSkills, missingSkills, and gapPercentage. "
+    "Refer to the learner by name if provided. Never mention JSON or that you were given a context."
+)
+
+@router.post("/assistant/ask")
+async def assistant_ask(input: AssistantAsk, payload=Depends(verify_jwt)):
+    if not (input.message or "").strip():
+        raise HTTPException(status_code=400, detail="Message cannot be empty")
+    api_key = os.environ.get("EMERGENT_LLM_KEY")
+    if not api_key:
+        raise HTTPException(status_code=503, detail="Assistant is not configured")
+    user = await load_user_migrated(payload)
+    active_id = user.get("activePathId") or (user["enrollments"][0]["pathId"] if user["enrollments"] else None)
+    active_path = None
+    if active_id:
+        try:
+            active_path = path_by_id(active_id)
+        except HTTPException:
+            active_path = None
+    ctx = _build_assistant_context(user, active_path)
+    import json as _json
+    prompt = f"LEARNER CONTEXT (JSON):\n{_json.dumps(ctx)}\n\nQUESTION:\n{input.message.strip()}"
+    chat = LlmChat(
+        api_key=api_key,
+        session_id=f"assistant-{user['userId']}",
+        system_message=ASSISTANT_SYSTEM,
+    ).with_model("gemini", "gemini-2.5-flash")
+    try:
+        reply = await chat.send_message(UserMessage(text=prompt))
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"Assistant is unavailable right now: {str(e)[:120]}")
+    return {"reply": reply, "activePathId": active_id}
+

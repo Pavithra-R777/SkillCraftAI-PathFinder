@@ -48,6 +48,29 @@ export default function App() {
   const [quizResult, setQuizResult] = useState(null);
   const [quizSubmitting, setQuizSubmitting] = useState(false);
 
+  // Assistant chat state
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatInput, setChatInput] = useState("");
+  const [chatMessages, setChatMessages] = useState([]);
+  const [chatSending, setChatSending] = useState(false);
+  const [interests, setInterests] = useState("");
+
+  const askAssistant = async (message) => {
+    const text = (message || "").trim();
+    if (!text || chatSending) return;
+    setChatMessages((m) => [...m, { role: "user", text }]);
+    setChatInput("");
+    setChatSending(true);
+    try {
+      const res = await axios.post(`${API}/assistant/ask`, { message: text });
+      setChatMessages((m) => [...m, { role: "assistant", text: res.data.reply }]);
+    } catch (e) {
+      setChatMessages((m) => [...m, { role: "assistant", text: apiError(e, "Assistant is unavailable right now.") }]);
+    } finally {
+      setChatSending(false);
+    }
+  };
+
   useEffect(() => {
     if (token) {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
@@ -72,6 +95,9 @@ export default function App() {
       }
       if (res.data.user.goal) {
         setGoal(res.data.user.goal);
+      }
+      if (typeof res.data.user.interests === "string") {
+        setInterests(res.data.user.interests);
       }
     } catch (e) {
       console.error(e);
@@ -127,7 +153,8 @@ export default function App() {
       const res = await axios.post(`${API}/user/profile`, {
         skills: userSkills,
         experienceLevel,
-        goal
+        goal,
+        interests
       });
       toast.success("Profile updated & best learning path recommended!");
       fetchUserData();
@@ -949,6 +976,18 @@ export default function App() {
                 </div>
 
                 <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Interests <span className="text-slate-500 font-normal normal-case">(optional — helps the AI assistant personalize answers)</span></label>
+                  <input
+                    data-testid="profile-interests-input"
+                    type="text"
+                    value={interests}
+                    onChange={(e) => setInterests(e.target.value)}
+                    className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                    placeholder="e.g. NLP, healthcare, fintech, generative AI"
+                  />
+                </div>
+
+                <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Your Current Skills</label>
                   <div className="flex gap-2 mb-3">
                     <input
@@ -1111,6 +1150,103 @@ export default function App() {
               </div>
             )}
           </div>
+        </div>
+      )}
+
+      {/* ASK SKILLCRAFT AI — floating chat */}
+      <button
+        data-testid="assistant-toggle-btn"
+        onClick={() => setChatOpen((v) => !v)}
+        className="fixed bottom-6 right-6 z-40 h-14 w-14 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white shadow-[0_0_25px_rgba(99,102,241,0.5)] border border-indigo-400/40 flex items-center justify-center transition-all"
+        title="Ask SkillCraft AI"
+      >
+        <Sparkles className="w-6 h-6" />
+      </button>
+      {chatOpen && (
+        <div data-testid="assistant-panel" className="fixed bottom-24 right-6 z-40 w-[calc(100vw-3rem)] sm:w-96 max-h-[70vh] bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-slate-950/60">
+            <div className="flex items-center space-x-2">
+              <div className="p-1.5 bg-indigo-600/20 border border-indigo-500/30 rounded-lg text-indigo-400">
+                <Sparkles className="w-4 h-4" />
+              </div>
+              <div>
+                <p className="text-sm font-bold text-white">Ask SkillCraft AI</p>
+                <p className="text-[10px] text-slate-400">Personalized to your goal &amp; progress</p>
+              </div>
+            </div>
+            <button
+              data-testid="assistant-close-btn"
+              onClick={() => setChatOpen(false)}
+              className="text-slate-400 hover:text-white p-1 rounded-lg"
+            >
+              ✕
+            </button>
+          </div>
+          <div data-testid="assistant-messages" className="flex-1 overflow-y-auto p-4 space-y-3">
+            {chatMessages.length === 0 && (
+              <div className="text-xs text-slate-400 space-y-2">
+                <p>Hi{user?.name ? `, ${user.name}` : ""}! Ask me anything about your learning journey — or tap a quick prompt below.</p>
+              </div>
+            )}
+            {chatMessages.map((m, i) => (
+              <div
+                key={i}
+                data-testid={`assistant-msg-${m.role}-${i}`}
+                className={`text-sm px-3 py-2 rounded-2xl whitespace-pre-wrap leading-relaxed ${
+                  m.role === "user"
+                    ? "bg-indigo-600/20 border border-indigo-500/30 text-indigo-100 ml-8"
+                    : "bg-slate-950 border border-slate-800 text-slate-200 mr-8"
+                }`}
+              >
+                {m.text}
+              </div>
+            ))}
+            {chatSending && (
+              <div className="text-sm px-3 py-2 rounded-2xl bg-slate-950 border border-slate-800 text-slate-500 mr-8 flex items-center space-x-2">
+                <div className="w-2 h-2 bg-indigo-400 rounded-full animate-pulse"></div>
+                <span>Thinking…</span>
+              </div>
+            )}
+          </div>
+          <div className="px-4 pb-2 flex flex-wrap gap-1.5 border-t border-slate-800 pt-3 bg-slate-950/40">
+            {[
+              "Why this path?",
+              "What should I learn next?",
+              "What are my skill gaps?",
+              "Can I skip this course?",
+            ].map((q) => (
+              <button
+                key={q}
+                data-testid={`assistant-quick-${q.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'')}`}
+                disabled={chatSending}
+                onClick={() => askAssistant(q)}
+                className="text-[11px] px-2.5 py-1 bg-slate-900 hover:bg-indigo-600/20 hover:text-indigo-200 text-slate-300 border border-slate-800 rounded-full transition-all disabled:opacity-50"
+              >
+                {q}
+              </button>
+            ))}
+          </div>
+          <form
+            onSubmit={(e) => { e.preventDefault(); askAssistant(chatInput); }}
+            className="p-3 flex items-center gap-2 border-t border-slate-800 bg-slate-950/60"
+          >
+            <input
+              data-testid="assistant-input"
+              value={chatInput}
+              onChange={(e) => setChatInput(e.target.value)}
+              disabled={chatSending}
+              placeholder="Ask about your path, skills, quiz, or progress…"
+              className="flex-1 px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs"
+            />
+            <button
+              data-testid="assistant-send-btn"
+              type="submit"
+              disabled={chatSending || !chatInput.trim()}
+              className="px-3 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Send
+            </button>
+          </form>
         </div>
       )}
 

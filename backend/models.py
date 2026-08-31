@@ -16,6 +16,10 @@ class ProfileSetup(BaseModel):
     skills: List[str] = []
     experienceLevel: str = "Beginner"
     goal: str = "Become a full-stack developer"
+    interests: Optional[str] = ""
+
+class AssistantAsk(BaseModel):
+    message: str
 
 class QuizSubmit(BaseModel):
     answers: List[int] = [] # list of selected option indices

@@ -1,0 +1,38 @@
+{
+  "summary": "Tested new 'Ask SkillCraft AI' assistant + interests field + full regression. Backend: 30/30 pytest passing (22 regression + 8 new assistant tests) covering auth requirement (401), empty message (400), 200+non-empty reply+activePathId shape, 'Why this path' non-refusal + grounding signals, 'What should I learn next' referencing an unlocked course title, 'Skill gaps' referencing missing_skills, 'Can I skip?' explaining prereq/XP semantics, and interests persistence on ProfileSetup->/user/progress + /auth/me. All prior tests (register, login, brute-force 429 lockout, 20 paths, TF-IDF recommendation, quiz flow, prereq gating, XP awards +50/+10/+100, badges first-course/first-path/5-courses/skill-master/speed-learner, multi-path enrollment, activate-path progress preservation, migration) still green. Frontend Playwright: assistant-toggle-btn visible after auth, assistant-panel opens, all 4 quick-prompt chips found with the CORRECTED data-testids (assistant-quick-why-this-path / -what-should-i-learn-next / -what-are-my-skill-gaps / -can-i-skip-this-course), Thinking indicator flashes, reply lands in assistant-messages, free-text send + assistant-send-btn disable-while-sending confirmed, panel closes cleanly, existing nav-tab-dashboard/browse/roadmap/profile untouched, profile-interests-input renders on Skills & Goal tab and 'Why this path?' returns a grounded personalized answer (verbatim start: 'Data Fan, the \"Data Engineering & Pipelines\" path builds upon your existing SQL skills, which is a foundational requirement for your goal of becoming a data scientist...') — NOT a refusal.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "AssistantPanel quick-prompt chips", "issue": "Original data-testid template `q.replace(/[^a-z]+/gi,'-').toLowerCase()` produced a trailing dash (e.g. `assistant-quick-why-this-path-`) which did NOT match the spec (`assistant-quick-why-this-path`). Fixed in-place by normalising: lowercase first then strip leading/trailing dashes. All 4 chips now match the exact data-testids in the review request.", "selector": "[data-testid^='assistant-quick-']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/backend/tests/test_assistant.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "routes.py assistant_ask: system prompt + context are well-scoped and grounded; using send_message (non-streaming) matches the 'lightweight' spec. Good choice not to persist chat history.",
+    "routes.py _build_assistant_context builds a compact JSON snapshot per request — no PII (email, password_hash, _id) leaked; safe.",
+    "routes.py assistant_ask returns 502 with truncated error string on Gemini failure; endpoint is fully isolated from other routes (verified — other regression tests unaffected).",
+    "routes.py session_id `assistant-{userId}` is stable per user; LlmChat re-instantiates per request which means no server-side history buildup — consistent with 'no chat history persistence' spec.",
+    "models.py ProfileSetup.interests defaults to '' (Optional[str]) — nice, keeps backward-compat with existing clients not sending the field.",
+    "App.js: fixed a minor bug in the data-testid template for quick-prompt chips (trailing dash). Otherwise the panel is well-structured with proper disabled states, Thinking indicator, and data-testids on every interactive element.",
+    "App.js: profile save now includes interests and progress load rehydrates it via setInterests(res.data.user.interests) — verified end-to-end via backend test test_interests_persisted_on_profile + UI screenshot showing the input on Skills & Goal tab."
+  ],
+  "updated_files": [
+    "/app/frontend/src/App.js (fixed quick-prompt data-testid trailing dash)",
+    "/app/backend/tests/test_assistant.py (new)"
+  ],
+  "success_rate": {"backend": "100% (30/30)", "frontend": "100% (all spec items verified)"},
+  "test_credentials": "Fresh users registered per test (ui3_*@example.com / Password123!). No seed accounts.",
+  "seed_data_creation": "None.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Run: pytest /app/backend/tests/ -v. New file: /app/backend/tests/test_assistant.py (TestAssistant class, 8 tests). Assistant endpoint is POST /api/assistant/ask with body {message: str}; requires JWT (bearer or cookie); returns {reply, activePathId}. EMERGENT_LLM_KEY is present in /app/backend/.env. Gemini model 'gemini-2.5-flash' via emergentintegrations.LlmChat. Frontend quick-prompt data-testids were fixed to strip trailing dash: assistant-quick-why-this-path / -what-should-i-learn-next / -what-are-my-skill-gaps / -can-i-skip-this-course. NOTE for frontend testing: fresh registered users land on 'Skills & Goal' (Profile) tab where profile-interests-input lives; after registering the tab labels are 'Sign In' / 'Register' (not 'Sign Up').",
+  "rca of the issue": "The only pre-existing defect was the quick-prompt data-testid trailing-dash mismatch with the spec — fixed in App.js line ~1220 by normalising the string (lowercase first, then trim leading/trailing dashes) so `Why this path?` -> `why-this-path` instead of `why-this-path-`."
+}
