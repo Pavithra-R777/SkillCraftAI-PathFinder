@@ -572,31 +572,51 @@ ASSISTANT_SYSTEM = (
 )
 
 @router.post("/assistant/ask")
-async def assistant_ask(input: AssistantAsk, payload=Depends(verify_jwt)):
-    if not (input.message or "").strip():
-        raise HTTPException(status_code=400, detail="Message cannot be empty")
-    api_key = os.environ.get("EMERGENT_LLM_KEY")
+async def assistant_ask(input: AssistantInput, payload: dict = Depends(get_current_user)):
+    # KEEP all your existing code here
+    # including loading the user, active path, context, etc.
+
+    api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise HTTPException(status_code=503, detail="Assistant is not configured")
+
     user = await load_user_migrated(payload)
-    active_id = user.get("activePathId") or (user["enrollments"][0]["pathId"] if user["enrollments"] else None)
+
+    active_id = user.get("activePathId") or (
+        user["enrollments"][0]["pathId"]
+        if user["enrollments"]
+        else None
+    )
+
     active_path = None
     if active_id:
         try:
             active_path = path_by_id(active_id)
         except HTTPException:
             active_path = None
+
     ctx = _build_assistant_context(user, active_path)
+
     import json as _json
-    prompt = f"LEARNER CONTEXT (JSON):\n{_json.dumps(ctx)}\n\nQUESTION:\n{input.message.strip()}"
-    chat = LlmChat(
-        api_key=api_key,
-        session_id=f"assistant-{user['userId']}",
-        system_message=ASSISTANT_SYSTEM,
-    ).with_model("gemini", "gemini-2.5-flash")
+    prompt = (
+        f"LEARNER CONTEXT (JSON):\n{_json.dumps(ctx)}"
+        f"\n\nQUESTION:\n{input.message.strip()}"
+    )
+
+    # REPLACE ONLY THE OLD LlmChat(...) PART WITH THIS
+    client = genai.Client(api_key=api_key)
+
     try:
-        reply = await chat.send_message(UserMessage(text=prompt))
+        response = await client.aio.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=f"{ASSISTANT_SYSTEM}\n\n{prompt}",
+        )
+        reply = response.text
     except Exception as e:
-        raise HTTPException(status_code=502, detail=f"Assistant is unavailable right now: {str(e)[:120]}")
+        raise HTTPException(
+            status_code=502,
+            detail=f"Assistant is unavailable right now: {str(e)[:120]}"
+        )
+
     return {"reply": reply, "activePathId": active_id}
 
